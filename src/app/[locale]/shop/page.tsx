@@ -5,7 +5,11 @@ import { PageIntro } from "@/components/page-intro";
 import { ProductCard } from "@/features/shop/product-card";
 import shopStyles from "@/features/shop/shop.module.scss";
 import { getDictionary, isLocale } from "@/i18n";
-import { localeAlternates } from "@/lib/site";
+import {
+  areProductsIndexable,
+  buildPageMetadata,
+  getSeoCopy,
+} from "@/lib/seo";
 import { contentRepository } from "@/server/content";
 import pageStyles from "@/styles/pages.module.scss";
 
@@ -16,12 +20,17 @@ interface ShopPageProps {
 export async function generateMetadata({ params }: ShopPageProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dictionary = getDictionary(locale);
-  return {
-    title: dictionary.shop.title,
-    description: dictionary.shop.intro,
-    alternates: { canonical: `/${locale}/shop`, languages: localeAlternates("/shop") },
-  };
+  const [copy, products] = await Promise.all([
+    Promise.resolve(getSeoCopy(locale).shop),
+    contentRepository.listProducts(locale),
+  ]);
+  return buildPageMetadata({
+    locale,
+    pathname: "/shop",
+    title: copy.title,
+    description: copy.description,
+    indexable: areProductsIndexable(products),
+  });
 }
 
 export default async function ShopPage({ params }: ShopPageProps) {

@@ -63,6 +63,28 @@
   border-block-start: 1px solid var(--line);
 }
 
+.sources {
+  display: grid;
+  gap: 2rem;
+  padding-block: clamp(3rem, 6vw, 6rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.sources ul {
+  display: grid;
+  list-style: none;
+}
+
+.sources li {
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.sources a {
+  color: var(--text-muted);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
 .cv h2 {
   margin-block-end: 2rem;
 }

@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 
 import { PageIntro } from "@/components/page-intro";
 import { SectionReveal } from "@/components/motion/section-reveal";
+import { StructuredData } from "@/components/structured-data";
 import { getDictionary, isLocale } from "@/i18n";
-import { localeAlternates } from "@/lib/site";
+import { buildPageMetadata, getSeoCopy } from "@/lib/seo";
+import { buildStudioStructuredData } from "@/lib/structured-data";
 import { contentRepository } from "@/server/content";
 import pageStyles from "@/styles/pages.module.scss";
 import styles from "@/features/studio/studio.module.scss";
@@ -17,12 +19,14 @@ interface StudioPageProps {
 export async function generateMetadata({ params }: StudioPageProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dictionary = getDictionary(locale);
-  return {
-    title: dictionary.studio.eyebrow,
-    description: dictionary.studio.title,
-    alternates: { canonical: `/${locale}/studio`, languages: localeAlternates("/studio") },
-  };
+  const copy = getSeoCopy(locale).studio;
+  return buildPageMetadata({
+    locale,
+    pathname: "/studio",
+    title: copy.title,
+    description: copy.description,
+    type: "profile",
+  });
 }
 
 export default async function StudioPage({ params }: StudioPageProps) {
@@ -30,6 +34,7 @@ export default async function StudioPage({ params }: StudioPageProps) {
   if (!isLocale(locale)) notFound();
 
   const dictionary = getDictionary(locale);
+  const copy = getSeoCopy(locale).studio;
   const [profile, cv, studioWorks] = await Promise.all([
     contentRepository.getProfile(locale),
     contentRepository.listCv(locale),
@@ -39,6 +44,14 @@ export default async function StudioPage({ params }: StudioPageProps) {
 
   return (
     <>
+      <StructuredData
+        data={buildStudioStructuredData(
+          profile,
+          locale,
+          copy.title,
+          copy.description,
+        )}
+      />
       <div className={pageStyles.page}>
         <PageIntro eyebrow={dictionary.studio.eyebrow} title={dictionary.studio.title} intro={profile.biography} />
       </div>
@@ -71,6 +84,19 @@ export default async function StudioPage({ params }: StudioPageProps) {
             {dictionary.studio.instagram} ↗
           </a>
           <p>{profile.base}</p>
+        </section>
+
+        <section className={styles.sources} aria-labelledby="profile-sources">
+          <h2 id="profile-sources" className="section-title">{dictionary.common.sources}</h2>
+          <ul>
+            {profile.sources.map((source) => (
+              <li key={source.id}>
+                <a href={source.url} target="_blank" rel="noreferrer">
+                  <bdi>{source.publisher}: {source.label}</bdi> <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className={styles.cv} aria-labelledby="selected-cv">

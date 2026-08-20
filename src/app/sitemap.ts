@@ -2,30 +2,45 @@ import type { MetadataRoute } from "next";
 
 import { locales } from "@/i18n";
 import { contentRepository } from "@/server/content";
-import { absoluteUrl } from "@/lib/site";
+import { isInquiryDeliveryLive } from "@/features/inquiry/status";
+import { areProductsIndexable, isWorkIndexable } from "@/lib/seo";
+import { absoluteUrl, isPublicSite, localeAlternates } from "@/lib/site";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes = ["", "/works", "/shop", "/studio", "/commissions"];
+export async function buildSitemap(
+  publicMode: boolean,
+): Promise<MetadataRoute.Sitemap> {
+  if (!publicMode) return [];
+
+  const products = await contentRepository.listProducts("en");
+  const staticRoutes = ["", "/works", "/studio"];
+  if (areProductsIndexable(products)) staticRoutes.push("/shop");
+  if (isInquiryDeliveryLive()) staticRoutes.push("/commissions");
   const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of locales) {
     for (const route of staticRoutes) {
       entries.push({
         url: absoluteUrl(`/${locale}${route}`),
-        changeFrequency: route === "/works" ? "monthly" : "yearly",
-        priority: route === "" ? 1 : 0.7,
+        alternates: { languages: localeAlternates(route) },
       });
     }
 
     const works = await contentRepository.listWorks(locale);
-    for (const work of works) {
+    for (const work of works.filter(isWorkIndexable)) {
+      const primaryImage = work.gallery[0];
       entries.push({
         url: absoluteUrl(`/${locale}/works/${work.slug}`),
-        changeFrequency: "yearly",
-        priority: 0.6,
+        alternates: {
+          languages: localeAlternates(`/works/${work.slug}`),
+        },
+        images: primaryImage ? [absoluteUrl(primaryImage.src)] : undefined,
       });
     }
   }
 
   return entries;
+}
+
+export default function sitemap(): Promise<MetadataRoute.Sitemap> {
+  return buildSitemap(isPublicSite);
 }

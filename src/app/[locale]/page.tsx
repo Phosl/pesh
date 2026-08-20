@@ -10,7 +10,8 @@ import { ProductCard } from "@/features/shop/product-card";
 import shopStyles from "@/features/shop/shop.module.scss";
 import { WorkGrid } from "@/features/works/work-grid";
 import { getDictionary, isLocale } from "@/i18n";
-import { localeAlternates, localeUrl } from "@/lib/site";
+import { buildPageMetadata, getSeoCopy } from "@/lib/seo";
+import { buildHomeStructuredData } from "@/lib/structured-data";
 import { contentRepository } from "@/server/content";
 
 interface HomePageProps {
@@ -20,13 +21,13 @@ interface HomePageProps {
 export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dictionary = getDictionary(locale);
+  const copy = getSeoCopy(locale).home;
 
-  return {
-    title: "PESH",
-    description: dictionary.home.intro,
-    alternates: { canonical: `/${locale}`, languages: localeAlternates() },
-  };
+  return buildPageMetadata({
+    locale,
+    title: copy.title,
+    description: copy.description,
+  });
 }
 
 export default async function HomePage({ params }: HomePageProps) {
@@ -34,6 +35,7 @@ export default async function HomePage({ params }: HomePageProps) {
   if (!isLocale(locale)) notFound();
 
   const dictionary = getDictionary(locale);
+  const copy = getSeoCopy(locale).home;
   const [profile, featuredWorks, products] = await Promise.all([
     contentRepository.getProfile(locale),
     contentRepository.listWorks(locale, { featured: true }),
@@ -47,15 +49,12 @@ export default async function HomePage({ params }: HomePageProps) {
   return (
     <>
       <StructuredData
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: profile.artistName,
-          alternateName: profile.name,
-          url: localeUrl(locale),
-          sameAs: [profile.instagramUrl],
-          description: profile.biography,
-        }}
+        data={buildHomeStructuredData(
+          profile,
+          locale,
+          copy.title,
+          copy.description,
+        )}
       />
       <HomeHero locale={locale} work={heroWork} />
 

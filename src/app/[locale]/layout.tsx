@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getDictionary, getLocaleDirection, isLocale, locales } from "@/i18n";
-import { localeAlternates, SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
+import { buildPageMetadata, getSeoCopy } from "@/lib/seo";
+import { SITE_NAME, siteUrl } from "@/lib/site";
 import "@fontsource-variable/instrument-sans";
 import "@/styles/globals.scss";
 
@@ -18,36 +19,34 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#090908",
+  colorScheme: "dark",
+};
+
 export async function generateMetadata({ params }: Pick<LocaleLayoutProps, "params">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
 
-  const dictionary = getDictionary(locale);
-  const isPublic = process.env.NEXT_PUBLIC_SITE_VISIBILITY === "public";
+  const copy = getSeoCopy(locale).home;
+  const baseMetadata = buildPageMetadata({
+    locale,
+    title: copy.title,
+    description: copy.description,
+  });
 
   return {
+    ...baseMetadata,
     metadataBase: siteUrl,
     title: {
-      default: SITE_NAME,
+      default: copy.title,
       template: `%s — ${SITE_NAME}`,
     },
-    description: SITE_DESCRIPTION,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: localeAlternates(),
-    },
-    openGraph: {
-      type: "website",
-      title: SITE_NAME,
-      description: dictionary.home.intro,
-      siteName: SITE_NAME,
-      locale,
-    },
-    robots: {
-      index: isPublic,
-      follow: isPublic,
-      noarchive: !isPublic,
-    },
+    applicationName: SITE_NAME,
+    referrer: "strict-origin-when-cross-origin",
+    formatDetection: { telephone: false, email: false, address: false },
   };
 }
 

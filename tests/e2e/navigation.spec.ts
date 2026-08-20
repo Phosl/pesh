@@ -13,7 +13,9 @@ test.describe("localized portfolio navigation", () => {
   test("renders the English editorial home and its primary actions", async ({ page }) => {
     await page.goto("/en");
 
-    await expect(page.getByRole("heading", { level: 1, name: "PESH" })).toBeVisible();
+    const heading = page.getByRole("heading", { level: 1 });
+    await expect(heading).toContainText("PESH");
+    await expect(heading).toContainText("Murals, ceramics and prints by Lior Bentov.");
     await expect(page.getByRole("heading", { name: "Selected works" })).toBeVisible();
     await expect(
       page.getByRole("link", { name: "Commission a work", exact: true }).first(),

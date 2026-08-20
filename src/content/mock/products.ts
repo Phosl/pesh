@@ -19,6 +19,7 @@ export const products = [
     },
     priceCents: 180000,
     currency: "EUR",
+    priceStatus: "preview",
     edition: {
       en: "Unique commission — demo terms",
       it: "Commissione unica — condizioni demo",
@@ -45,6 +46,7 @@ export const products = [
     },
     priceCents: 42000,
     currency: "EUR",
+    priceStatus: "preview",
     edition: {
       en: "Studio proposal — edition to be confirmed",
       it: "Proposta dello studio — edizione da confermare",
@@ -71,6 +73,7 @@ export const products = [
     },
     priceCents: 95000,
     currency: "EUR",
+    priceStatus: "preview",
     edition: {
       en: "Demo proposal — edition to be confirmed",
       it: "Proposta demo — edizione da confermare",
@@ -97,6 +100,7 @@ export const products = [
     },
     priceCents: 18000,
     currency: "EUR",
+    priceStatus: "preview",
     edition: {
       en: "Demo edition — format and quantity to be confirmed",
       it: "Edizione demo — formato e tiratura da confermare",

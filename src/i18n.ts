@@ -149,7 +149,7 @@ const dictionaries = {
     },
     home: {
       eyebrow: "Art in dialogue with place",
-      title: "PESH builds color into architecture.",
+      title: "Murals, ceramics and prints by Lior Bentov.",
       intro:
         "Murals, ceramics, prints and studio works shaped by balance, weight and color.",
       selectedWorks: "Selected works",
@@ -260,7 +260,7 @@ const dictionaries = {
     },
     home: {
       eyebrow: "Arte in dialogo con il luogo",
-      title: "PESH costruisce il colore nell’architettura.",
+      title: "Murales, ceramiche e stampe di Lior Bentov.",
       intro:
         "Murales, ceramiche, stampe e lavori di studio guidati da equilibrio, peso e colore.",
       selectedWorks: "Opere selezionate",
@@ -372,7 +372,7 @@ const dictionaries = {
     },
     home: {
       eyebrow: "אמנות בדיאלוג עם המקום",
-      title: "PESH בונה צבע בתוך האדריכלות.",
+      title: "ציורי קיר, קרמיקה והדפסים מאת ליאור בנטוב.",
       intro:
         "ציורי קיר, קרמיקה, הדפסים ועבודות סטודיו שנוצרים מתוך איזון, משקל וצבע.",
       selectedWorks: "עבודות נבחרות",

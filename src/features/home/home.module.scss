@@ -37,11 +37,38 @@
   gap: 1.5rem;
 }
 
+.heroHeading {
+  display: grid;
+  gap: 1.25rem;
+}
+
 .wordmark {
+  display: block;
+  direction: ltr;
   font-size: clamp(5.5rem, 27vw, 20rem);
   font-weight: 750;
   letter-spacing: -0.105em;
   line-height: 0.67;
+  unicode-bidi: isolate;
+}
+
+.heroTitle {
+  max-width: 34ch;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .wordmark {
+  padding-right: 0.08em;
+  text-align: right;
+}
+
+[dir="rtl"] .heroTitle {
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .heroCopy > p {
@@ -221,7 +248,7 @@
   }
 
   .wordmark {
-    margin-inline-start: -0.06em;
+    margin-left: -0.06em;
     font-size: clamp(8rem, 19vw, 20rem);
   }
 

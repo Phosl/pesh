@@ -18,8 +18,9 @@ export function HomeHero({ locale, work }: { locale: Locale; work: LocalizedWork
       <div className={styles.heroGrid}>
         <div className={styles.heroCopy}>
           <span className="eyebrow">{dictionary.home.eyebrow}</span>
-          <h1 id="home-title" className={styles.wordmark} data-wordmark>
-            PESH
+          <h1 id="home-title" className={styles.heroHeading}>
+            <span className={styles.wordmark} data-wordmark>PESH</span>
+            <span className={styles.heroTitle}>{dictionary.home.title}</span>
           </h1>
           <p>{dictionary.home.intro}</p>
           <div className={styles.heroActions}>
@@ -41,7 +42,6 @@ export function HomeHero({ locale, work }: { locale: Locale; work: LocalizedWork
                 width={image.width}
                 height={image.height}
                 sizes="(min-width: 48rem) 62vw, 100vw"
-                loading="eager"
                 preload
                 style={{ objectPosition: `${image.focalPoint.x}% ${image.focalPoint.y}%` }}
               />

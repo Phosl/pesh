@@ -7,7 +7,13 @@ import type { CSSProperties } from "react";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { StructuredData } from "@/components/structured-data";
 import { getDictionary, isLocale, locales } from "@/i18n";
-import { absoluteUrl, localeAlternates } from "@/lib/site";
+import {
+  buildPageMetadata,
+  getApprovedWorkImage,
+  getWorkSeoTitle,
+  isWorkIndexable,
+} from "@/lib/seo";
+import { buildWorkStructuredData } from "@/lib/structured-data";
 import { contentRepository } from "@/server/content";
 import styles from "@/features/work-detail/work-detail.module.scss";
 
@@ -26,30 +32,25 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
   const work = await contentRepository.getWorkBySlug(locale, slug);
   if (!work) notFound();
 
-  return {
-    title: work.title,
+  return buildPageMetadata({
+    locale,
+    pathname: `/works/${slug}`,
+    title: getWorkSeoTitle(locale, work),
     description: work.summary,
-    alternates: {
-      canonical: `/${locale}/works/${slug}`,
-      languages: localeAlternates(`/works/${slug}`),
-    },
-    openGraph: {
-      title: work.title,
-      description: work.summary,
-      images: work.gallery[0]
-        ? [{ url: work.gallery[0].src, width: work.gallery[0].width, height: work.gallery[0].height, alt: work.gallery[0].alt }]
-        : [],
-    },
-  };
+    image: getApprovedWorkImage(work),
+    indexable: isWorkIndexable(work),
+    type: "article",
+  });
 }
 
 export default async function WorkPage({ params }: WorkPageProps) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
 
-  const [work, adjacent] = await Promise.all([
+  const [work, adjacent, profile] = await Promise.all([
     contentRepository.getWorkBySlug(locale, slug),
     contentRepository.getAdjacentWorks(locale, slug),
+    contentRepository.getProfile(locale),
   ]);
   if (!work) notFound();
 
@@ -62,22 +63,16 @@ export default async function WorkPage({ params }: WorkPageProps) {
     "--project-b": work.palette[1],
     "--project-c": work.palette[2] ?? work.palette[0],
   } as CSSProperties;
+  const structuredData = buildWorkStructuredData(
+    work,
+    profile,
+    locale,
+    dictionary.nav.works,
+  );
 
   return (
     <article className={styles.article} style={projectStyle}>
-      <StructuredData
-        data={{
-          "@context": "https://schema.org",
-          "@type": "VisualArtwork",
-          name: work.title,
-          description: work.description,
-          artform: dictionary.works.filters[work.medium],
-          dateCreated: work.year ?? undefined,
-          locationCreated: work.location,
-          image: primaryImage ? absoluteUrl(primaryImage.src) : undefined,
-          creator: { "@type": "Person", name: "Lior Bentov / PESH" },
-        }}
-      />
+      {structuredData ? <StructuredData data={structuredData} /> : null}
 
       <header className={`${styles.header} page-shell`}>
         <div className={styles.headerTop}>

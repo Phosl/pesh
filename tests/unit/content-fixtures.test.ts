@@ -88,6 +88,7 @@ describe("mock content integrity", () => {
       expect(workIds.has(product.workId)).toBe(true);
       expect(product.currency).toBe("EUR");
       expect(product.priceCents).toBeGreaterThan(0);
+      expect(product.priceStatus).toBe("preview");
       expect(product.availability).toBe("preview");
       expect(product.demo).toBe(true);
       expectCompleteTranslation(product.name);

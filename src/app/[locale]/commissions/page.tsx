@@ -4,8 +4,9 @@ import { Suspense } from "react";
 
 import { PageIntro } from "@/components/page-intro";
 import { InquiryForm } from "@/features/inquiry/InquiryForm";
+import { isInquiryDeliveryLive } from "@/features/inquiry/status";
 import { getDictionary, isLocale } from "@/i18n";
-import { localeAlternates } from "@/lib/site";
+import { buildPageMetadata, getSeoCopy } from "@/lib/seo";
 import pageStyles from "@/styles/pages.module.scss";
 
 interface CommissionsPageProps {
@@ -16,15 +17,14 @@ interface CommissionsPageProps {
 export async function generateMetadata({ params }: CommissionsPageProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dictionary = getDictionary(locale);
-  return {
-    title: dictionary.commissions.title,
-    description: dictionary.commissions.intro,
-    alternates: {
-      canonical: `/${locale}/commissions`,
-      languages: localeAlternates("/commissions"),
-    },
-  };
+  const copy = getSeoCopy(locale).commissions;
+  return buildPageMetadata({
+    locale,
+    pathname: "/commissions",
+    title: copy.title,
+    description: copy.description,
+    indexable: isInquiryDeliveryLive(),
+  });
 }
 
 export default async function CommissionsPage({ params, searchParams }: CommissionsPageProps) {

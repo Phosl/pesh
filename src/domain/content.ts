@@ -74,6 +74,8 @@ export type ProductAvailability =
   | "made-to-order"
   | "sold-out";
 
+export type PriceStatus = "preview" | "approved";
+
 export interface ProductRecord {
   readonly id: string;
   readonly slug: string;
@@ -82,6 +84,7 @@ export interface ProductRecord {
   readonly description: LocalizedText;
   readonly priceCents: number;
   readonly currency: "EUR";
+  readonly priceStatus: PriceStatus;
   readonly edition: LocalizedText;
   readonly availability: ProductAvailability;
   readonly demo: boolean;
