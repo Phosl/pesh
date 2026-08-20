@@ -1,7 +1,7 @@
 .article {
   --project-a: var(--red);
-  --project-b: var(--ink);
-  --project-c: var(--paper);
+  --project-b: var(--text);
+  --project-c: var(--surface-raised);
 }
 
 .header {
@@ -22,7 +22,7 @@
 .status {
   padding: 0.35rem 0.5rem;
   border: 1px solid currentColor;
-  color: var(--red);
+  color: var(--accent);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -84,8 +84,9 @@
   justify-content: space-between;
   gap: 0.5rem 2rem;
   padding: 0.75rem max(1rem, calc((100% - min(100% - 2rem, 94rem)) / 2));
-  background: var(--ink);
-  color: var(--paper);
+  border-block-start: 1px solid var(--line);
+  background: var(--overlay);
+  color: var(--text);
   font-size: 0.65rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -117,7 +118,7 @@
 
 .facts dt,
 .credits dt {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -188,7 +189,7 @@
 }
 
 .projectNav span {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.08em;

@@ -1,7 +1,8 @@
 .footer {
   padding: clamp(3rem, 8vw, 8rem) max(1rem, calc((100% - min(100% - 2rem, 94rem)) / 2));
-  background: var(--ink);
-  color: var(--paper);
+  border-block-start: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .top {
@@ -38,7 +39,7 @@
 
 .bottom a {
   width: max-content;
-  color: var(--paper);
+  color: var(--text);
 }
 
 @media (min-width: 48rem) {

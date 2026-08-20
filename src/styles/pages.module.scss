@@ -11,7 +11,7 @@
   min-height: 20rem;
   padding-block: 4rem;
   border-block-start: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 1.2rem;
 }
 
@@ -37,7 +37,7 @@
 
 .aside p {
   max-width: 32ch;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 @media (min-width: 60rem) {

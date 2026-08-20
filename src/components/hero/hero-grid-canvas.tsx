@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { createHeroGridScene } from "./hero-grid-scene";
 import {
   resolveHeroMotionMode,
   type HeroMotionMode,
@@ -133,42 +132,44 @@ export default function HeroGridCanvas({
     const host = hostRef.current;
     const canvas = canvasRef.current;
     let active = true;
+    let disposeScene: (() => void) | undefined;
 
     if (activeMode === "still" || !host || !canvas) {
       return;
     }
 
-    try {
-      const dispose = createHeroGridScene({
-        canvas,
-        host,
-        mode: activeMode,
-        onFailure: () => {
-          if (active) {
-            setSceneState({ mode: activeMode, status: "fallback" });
-          }
-        },
-        onReady: () => {
-          if (active) {
-            setSceneState({ mode: activeMode, status: "ready" });
-          }
-        },
-      });
+    void import("./hero-grid-scene")
+      .then(({ createHeroGridScene }) => {
+        if (!active) {
+          return;
+        }
 
-      return () => {
-        active = false;
-        dispose();
-      };
-    } catch {
-      queueMicrotask(() => {
+        disposeScene = createHeroGridScene({
+          canvas,
+          host,
+          mode: activeMode,
+          onFailure: () => {
+            if (active) {
+              setSceneState({ mode: activeMode, status: "fallback" });
+            }
+          },
+          onReady: () => {
+            if (active) {
+              setSceneState({ mode: activeMode, status: "ready" });
+            }
+          },
+        });
+      })
+      .catch(() => {
         if (active) {
           setSceneState({ mode: activeMode, status: "fallback" });
         }
       });
-      return () => {
-        active = false;
-      };
-    }
+
+    return () => {
+      active = false;
+      disposeScene?.();
+    };
   }, [activeMode]);
 
   const renderState: RenderState =

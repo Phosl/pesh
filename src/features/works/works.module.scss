@@ -54,7 +54,8 @@
   inset-block-start: 0.75rem;
   inset-inline-start: 0.75rem;
   padding: 0.35rem 0.45rem;
-  background: var(--paper);
+  background: var(--text);
+  color: var(--inverse-text);
   font-size: 0.65rem;
   font-weight: 700;
   z-index: 1;
@@ -67,8 +68,8 @@
   z-index: 1;
   max-width: calc(100% - 1.5rem);
   padding: 0.3rem 0.45rem;
-  background: rgba(17, 16, 15, 0.9);
-  color: var(--paper);
+  background: var(--overlay);
+  color: var(--text);
   font-size: 0.58rem;
   font-weight: 650;
   letter-spacing: 0.04em;
@@ -85,7 +86,7 @@
 .medium,
 .cardText p,
 .view {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 0.67rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -102,7 +103,7 @@
 }
 
 .view {
-  color: var(--ink);
+  color: var(--text);
   justify-self: start;
 }
 
@@ -115,7 +116,7 @@
   gap: 1.5rem;
   padding-block: 1rem;
   border-block: 1px solid var(--line);
-  background: var(--plaster);
+  background: var(--canvas);
   scrollbar-width: none;
 }
 
@@ -123,7 +124,7 @@
   position: relative;
   flex: 0 0 auto;
   padding-block-end: 0.35rem;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -132,7 +133,7 @@
 }
 
 .filters a[aria-current="page"] {
-  color: var(--ink);
+  color: var(--text);
 }
 
 [dir="rtl"] .filters a {

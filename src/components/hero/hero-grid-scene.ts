@@ -103,7 +103,7 @@ export function createHeroGridScene({
 
   const tileGeometry = new THREE.BoxGeometry(0.78, 0.52, 1);
   const tileMaterial = new THREE.MeshStandardMaterial({
-    color: 0xd9d4c8,
+    color: 0x34322f,
     flatShading: true,
     metalness: 0,
     roughness: 0.96,
@@ -112,8 +112,8 @@ export function createHeroGridScene({
   tileMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   group.add(tileMesh);
 
-  const coolPlaster = new THREE.Color(0xc9c7c0);
-  const warmPlaster = new THREE.Color(0xebe2d2);
+  const coolPlaster = new THREE.Color(0x181817);
+  const warmPlaster = new THREE.Color(0x5a554e);
   const instanceColor = new THREE.Color();
 
   for (let index = 0; index < tiles.length; index += 1) {
@@ -129,15 +129,15 @@ export function createHeroGridScene({
 
   const lineGeometry = createGridLines(columns, rows);
   const lineMaterial = new THREE.LineBasicMaterial({
-    color: 0x27241f,
-    opacity: 0.2,
+    color: 0xf3f0e7,
+    opacity: 0.14,
     transparent: true,
   });
   const lines = new THREE.LineSegments(lineGeometry, lineMaterial);
   group.add(lines);
 
-  scene.add(new THREE.HemisphereLight(0xfff8ec, 0x3b3934, 2.3));
-  const keyLight = new THREE.DirectionalLight(0xffffff, 3.5);
+  scene.add(new THREE.HemisphereLight(0xf3f0e7, 0x050505, 1.85));
+  const keyLight = new THREE.DirectionalLight(0xfff7ea, 2.9);
   keyLight.position.set(-4, 5, 8);
   scene.add(keyLight);
 

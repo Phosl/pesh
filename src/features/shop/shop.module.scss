@@ -14,7 +14,7 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  background: #ddd7c9;
+  background: var(--surface-raised);
 }
 
 .media img {
@@ -32,15 +32,16 @@
   position: absolute;
   inset-block-start: 0.75rem;
   inset-inline-start: 0.75rem;
-  background: var(--paper);
+  background: var(--text);
+  color: var(--inverse-text);
 }
 
 .credit {
   position: absolute;
   inset: auto 0 0;
   padding: 0.45rem 0.65rem;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--overlay);
+  color: var(--text);
   font-size: 0.6rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -61,7 +62,7 @@
 .copy p {
   max-width: 48ch;
   margin-block-start: 0.65rem;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .copy dl,
@@ -80,7 +81,7 @@
 }
 
 .copy dt {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -99,8 +100,8 @@
   display: grid;
   gap: 1rem;
   padding: 1.25rem;
-  border: 1px solid var(--ink);
-  background: #ece5d7;
+  border: 1px solid var(--text);
+  background: var(--surface);
 }
 
 .notice strong {

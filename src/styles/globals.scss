@@ -1,18 +1,22 @@
 :root {
   --font-instrument: "Instrument Sans Variable";
-  --plaster: #f3f0e7;
-  --paper: #fbfaf5;
-  --ink: #11100f;
-  --muted: #6f6c65;
-  --line: rgba(17, 16, 15, 0.22);
+  --canvas: #090908;
+  --surface: #141412;
+  --surface-raised: #1d1c19;
+  --text: #f3f0e7;
+  --text-muted: #aaa59a;
+  --inverse-text: #11100f;
+  --overlay: rgba(9, 9, 8, 0.88);
+  --line: rgba(243, 240, 231, 0.22);
   --red: #d70e17;
+  --accent: #ed2530;
   --red-dark: #a60b12;
-  --focus: #d70e17;
+  --focus: #ff515a;
   --content: min(100% - 2rem, 94rem);
   --header-height: 5rem;
   --radius: 0;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 * {
@@ -20,7 +24,7 @@
 }
 
 html {
-  background: var(--plaster);
+  background: var(--canvas);
   scroll-behavior: smooth;
 }
 
@@ -31,8 +35,8 @@ html:focus-within {
 body {
   min-width: 20rem;
   margin: 0;
-  background: var(--plaster);
-  color: var(--ink);
+  background: var(--canvas);
+  color: var(--text);
   font-family: var(--font-instrument), Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
@@ -86,7 +90,7 @@ ol {
 
 ::selection {
   background: var(--red);
-  color: var(--paper);
+  color: var(--text);
 }
 
 :focus-visible {
@@ -101,8 +105,8 @@ ol {
   z-index: 1000;
   padding: 0.7rem 1rem;
   translate: 0 -180%;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--text);
+  color: var(--inverse-text);
   font-weight: 700;
   transition: translate 160ms ease;
 }
@@ -180,9 +184,9 @@ ol {
   justify-content: center;
   gap: 0.75rem;
   padding: 0.7rem 1rem;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--text);
   background: transparent;
-  color: var(--ink);
+  color: var(--text);
   cursor: pointer;
   font-size: 0.78rem;
   font-weight: 700;
@@ -197,28 +201,29 @@ ol {
 }
 
 .button:hover {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--text);
+  color: var(--inverse-text);
 }
 
 .button--filled {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--text);
+  color: var(--inverse-text);
 }
 
 .button--filled:hover {
   border-color: var(--red);
   background: var(--red);
+  color: var(--text);
 }
 
 .button--light {
-  border-color: var(--paper);
-  color: var(--paper);
+  border-color: var(--text);
+  color: var(--text);
 }
 
 .button--light:hover {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--text);
+  color: var(--inverse-text);
 }
 
 .preview-pill {

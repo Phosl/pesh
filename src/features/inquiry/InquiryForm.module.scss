@@ -1,7 +1,8 @@
 .form {
   --inquiry-accent: var(--project-accent, #d70e17);
-  --inquiry-ink: var(--ink, #171512);
-  --inquiry-paper: var(--plaster, #f1ece2);
+  --inquiry-accent-readable: var(--accent, #ed2530);
+  --inquiry-ink: var(--text, #f3f0e7);
+  --inquiry-paper: var(--text, #f3f0e7);
 
   display: grid;
   gap: clamp(1.25rem, 2.5vw, 2rem);
@@ -16,7 +17,7 @@
 
 .eyebrow {
   margin: 0;
-  color: var(--inquiry-accent);
+  color: var(--inquiry-accent-readable);
   font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.12em;
@@ -50,13 +51,13 @@
 .storageNotice {
   max-width: 42rem;
   padding-inline-start: 0.8rem;
-  border-inline-start: 2px solid var(--inquiry-accent);
+  border-inline-start: 2px solid var(--inquiry-accent-readable);
   font-size: 0.9rem;
   line-height: 1.5;
 }
 
 .storageNotice {
-  color: #7d291f;
+  color: #ff9b94;
 }
 
 .fieldset {
@@ -149,18 +150,18 @@
 
 .input:focus-visible,
 .textarea:focus-visible {
-  border-color: var(--inquiry-accent);
-  outline: 2px solid var(--inquiry-accent);
+  border-color: var(--inquiry-accent-readable);
+  outline: 2px solid var(--inquiry-accent-readable);
   outline-offset: 4px;
 }
 
 .input[aria-invalid="true"],
 .textarea[aria-invalid="true"] {
-  border-color: #a52017;
+  border-color: #ff6c64;
 }
 
 .error {
-  color: #8a1d16;
+  color: #ff9b94;
   font-size: 0.82rem;
 }
 
