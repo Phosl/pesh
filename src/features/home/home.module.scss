@@ -1,0 +1,244 @@
+.hero {
+  position: relative;
+  min-height: calc(100svh - var(--header-height));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, rgba(243, 240, 231, 0.92), rgba(243, 240, 231, 0.12) 72%);
+  content: "";
+  pointer-events: none;
+}
+
+[dir="rtl"] .hero::after {
+  background: linear-gradient(270deg, rgba(243, 240, 231, 0.92), rgba(243, 240, 231, 0.12) 72%);
+}
+
+.heroGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: var(--content);
+  min-height: calc(100svh - var(--header-height));
+  align-items: end;
+  gap: 1rem;
+  margin-inline: auto;
+  padding-block: 2rem 1rem;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.wordmark {
+  font-size: clamp(5.5rem, 27vw, 20rem);
+  font-weight: 750;
+  letter-spacing: -0.105em;
+  line-height: 0.67;
+}
+
+.heroCopy > p {
+  max-width: 35ch;
+  font-size: clamp(1.15rem, 2vw, 1.7rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.heroArtwork {
+  position: relative;
+  overflow: hidden;
+  min-height: 22rem;
+  background: var(--ink);
+}
+
+.heroArtwork > a,
+.heroArtwork img {
+  width: 100%;
+  height: 100%;
+}
+
+.heroArtwork > a {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.heroArtwork > a:focus-visible {
+  outline-color: var(--paper);
+  outline-offset: -0.3rem;
+}
+
+.heroArtwork img {
+  object-fit: cover;
+}
+
+.artworkCaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.artworkCaption strong {
+  font-weight: 700;
+}
+
+.artworkCaption > span {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.homeSection {
+  padding-block: clamp(4rem, 10vw, 10rem);
+}
+
+.sectionHeading {
+  display: grid;
+  align-items: end;
+  gap: 2rem;
+  padding-block-end: clamp(2rem, 5vw, 5rem);
+}
+
+.sectionHeading a {
+  justify-self: start;
+}
+
+.disciplines {
+  display: grid;
+  border-block-start: 1px solid var(--line);
+}
+
+.discipline {
+  display: grid;
+  min-height: 10rem;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-block-end: 1px solid var(--line);
+  grid-template-columns: 2.5rem 1fr auto;
+  text-decoration: none;
+}
+
+.discipline span {
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.discipline strong {
+  font-size: clamp(2.4rem, 7vw, 7rem);
+  font-weight: 590;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.discipline i {
+  display: grid;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font-style: normal;
+  transition: rotate 240ms var(--ease-out), background 240ms var(--ease-out), color 240ms var(--ease-out);
+}
+
+.discipline:hover i {
+  rotate: 45deg;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.practice {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(2rem, 7vw, 7rem);
+  background: var(--red);
+  color: var(--paper);
+}
+
+.practice p {
+  max-width: 32ch;
+  font-size: clamp(1.8rem, 4vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.practice a {
+  justify-self: start;
+}
+
+.practice :focus-visible {
+  outline-color: var(--paper);
+}
+
+@media (min-width: 48rem) {
+  .heroGrid {
+    grid-template-columns: repeat(12, 1fr);
+    padding-block-start: 3rem;
+  }
+
+  .heroCopy {
+    align-self: center;
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+
+  .heroArtwork {
+    min-height: min(68vh, 48rem);
+    grid-column: 6 / -1;
+    grid-row: 1;
+  }
+
+  .artworkCaption {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .wordmark {
+    margin-inline-start: -0.06em;
+    font-size: clamp(8rem, 19vw, 20rem);
+  }
+
+  .sectionHeading {
+    grid-template-columns: 1fr auto;
+  }
+
+  .discipline {
+    min-height: 14rem;
+    grid-template-columns: 4rem 1fr auto;
+  }
+
+  .practice {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .practice p,
+  .practice a {
+    grid-column: 2;
+  }
+}

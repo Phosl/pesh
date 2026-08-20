@@ -1,0 +1,11 @@
+.root {
+  display: grid;
+  min-height: min(46rem, calc(100svh - var(--header-height)));
+  align-content: space-between;
+  gap: 2rem;
+  padding-block: clamp(2.5rem, 7vw, 7rem);
+}
+
+.root p {
+  justify-self: end;
+}

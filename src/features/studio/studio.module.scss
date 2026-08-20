@@ -1,0 +1,119 @@
+.portrait {
+  position: relative;
+  min-height: min(75svh, 52rem);
+  overflow: hidden;
+  background: #2d3035;
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 0.75rem max(1rem, calc((100% - min(100% - 2rem, 94rem)) / 2));
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.portrait img {
+  width: 100%;
+  height: min(75svh, 52rem);
+  object-fit: cover;
+}
+
+.profile {
+  display: grid;
+  gap: 3rem;
+  padding-block: clamp(4rem, 10vw, 10rem);
+}
+
+.profile h2 {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile p {
+  max-width: 32ch;
+  font-size: clamp(1.7rem, 4vw, 4.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.bio {
+  display: grid;
+  align-items: start;
+  gap: 2rem;
+  padding-block-end: clamp(4rem, 8vw, 8rem);
+}
+
+.bio p {
+  max-width: 55ch;
+  font-size: 1.15rem;
+}
+
+.cv {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.cv h2 {
+  margin-block-end: 2rem;
+}
+
+.cv ol {
+  list-style: none;
+}
+
+.cv li {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.year,
+.kind {
+  color: var(--muted);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cv strong {
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+.cv a {
+  width: max-content;
+  font-size: 0.8rem;
+}
+
+@media (min-width: 48rem) {
+  .profile,
+  .bio {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .profile h2,
+  .bio > :first-child {
+    grid-column: 1 / span 3;
+  }
+
+  .profile p,
+  .bio > :last-child {
+    grid-column: 5 / -1;
+  }
+
+  .cv li {
+    align-items: baseline;
+    grid-template-columns: 5rem 8rem minmax(0, 1fr) auto;
+  }
+}

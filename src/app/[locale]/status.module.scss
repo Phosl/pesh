@@ -1,0 +1,40 @@
+.status {
+  display: grid;
+  width: var(--content);
+  min-height: calc(100svh - var(--header-height));
+  align-content: center;
+  gap: 1.5rem;
+  margin-inline: auto;
+  padding-block: 4rem;
+}
+
+.status h1 {
+  max-width: 12ch;
+  font-size: clamp(4rem, 12vw, 12rem);
+  font-weight: 650;
+  letter-spacing: -0.075em;
+  line-height: 0.85;
+}
+
+.status p {
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.status :global(.button) {
+  justify-self: start;
+}
+
+.loading {
+  display: grid;
+  min-height: calc(100svh - var(--header-height));
+  place-items: center;
+}
+
+.loading > span:first-child {
+  color: var(--red);
+  font-size: clamp(4rem, 16vw, 12rem);
+  font-weight: 750;
+  letter-spacing: -0.1em;
+}

@@ -1,0 +1,53 @@
+.page {
+  width: var(--content);
+  margin-inline: auto;
+}
+
+.contentSection {
+  padding-block: clamp(3rem, 8vw, 8rem);
+}
+
+.empty {
+  min-height: 20rem;
+  padding-block: 4rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.commissionLayout {
+  display: grid;
+  gap: clamp(3rem, 8vw, 8rem);
+  padding-block-end: clamp(5rem, 10vw, 10rem);
+}
+
+.aside {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.aside strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aside p {
+  max-width: 32ch;
+  color: var(--muted);
+}
+
+@media (min-width: 60rem) {
+  .commissionLayout {
+    align-items: start;
+    grid-template-columns: minmax(14rem, 1fr) minmax(32rem, 2fr);
+  }
+
+  .aside {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + 2rem);
+  }
+}

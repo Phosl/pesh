@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-labelledby="title desc">
+  <title id="title">Print image pending</title>
+  <desc id="desc">A neutral preview card indicating that the approved print photograph is still pending.</desc>
+  <rect width="1200" height="1500" fill="#ece9df"/>
+  <path d="M120 1240V260h960v980z" fill="none" stroke="#11100f" stroke-width="12"/>
+  <path d="M120 760h960M600 260v980" stroke="#d70e17" stroke-width="12"/>
+  <text x="170" y="700" fill="#11100f" font-family="Arial, sans-serif" font-size="82" font-weight="700">PRINT 01</text>
+  <text x="650" y="820" fill="#11100f" font-family="Arial, sans-serif" font-size="34" letter-spacing="4">IMAGE PENDING</text>
+</svg>
