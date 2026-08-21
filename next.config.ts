@@ -9,9 +9,23 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {
-    if (isPublic) return [];
+    const downloadHeaders = {
+      source: "/downloads/:path*",
+      headers: [
+        { key: "Content-Disposition", value: "attachment" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Robots-Tag", value: "noindex, noarchive" },
+        {
+          key: "Cache-Control",
+          value: "public, max-age=31536000, immutable",
+        },
+      ],
+    };
+
+    if (isPublic) return [downloadHeaders];
 
     return [
+      downloadHeaders,
       {
         source: "/:path*",
         headers: [

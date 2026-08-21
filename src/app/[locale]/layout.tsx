@@ -8,6 +8,7 @@ import { getDictionary, getLocaleDirection, isLocale, locales } from "@/i18n";
 import { buildPageMetadata, getSeoCopy } from "@/lib/seo";
 import { SITE_NAME, siteUrl } from "@/lib/site";
 import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/noto-sans-hebrew";
 import "@/styles/globals.scss";
 
 interface LocaleLayoutProps {

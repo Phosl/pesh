@@ -1,4 +1,4 @@
-import { cvEntries, products, siteProfile, works } from "@/content/mock";
+import { cvEntries, mediaKitAssets, products, siteProfile, works } from "@/content/mock";
 import type {
   AdjacentWorks,
   ContentRepository,
@@ -6,10 +6,12 @@ import type {
   Locale,
   LocalizedCvEntry,
   LocalizedMediaAsset,
+  LocalizedMediaKitAsset,
   LocalizedProduct,
   LocalizedSiteProfile,
   LocalizedWork,
   MediaAsset,
+  MediaKitAssetRecord,
   ProductRecord,
   SiteProfile,
   WorkQuery,
@@ -93,6 +95,19 @@ function localizeCvEntry(entry: CvEntry, locale: Locale): LocalizedCvEntry {
   };
 }
 
+function localizeMediaKitAsset(
+  asset: MediaKitAssetRecord,
+  locale: Locale,
+): LocalizedMediaKitAsset {
+  const { title, description, ...shared } = asset;
+
+  return {
+    ...shared,
+    title: localizeText(title, locale),
+    description: localizeText(description, locale),
+  };
+}
+
 function byEditorialOrder<T extends { readonly id: string; readonly sortOrder: number }>(
   first: T,
   second: T,
@@ -168,5 +183,14 @@ export class MockContentRepository implements ContentRepository {
     return cvEntries
       .toSorted(byEditorialOrder)
       .map((entry) => localizeCvEntry(entry, locale));
+  }
+
+  async listMediaKitAssets(
+    locale: Locale,
+  ): Promise<readonly LocalizedMediaKitAsset[]> {
+    return mediaKitAssets
+      .filter((asset) => asset.language === "multi" || asset.language === locale)
+      .toSorted(byEditorialOrder)
+      .map((asset) => localizeMediaKitAsset(asset, locale));
   }
 }

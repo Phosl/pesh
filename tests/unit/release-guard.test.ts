@@ -1,12 +1,15 @@
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 
+import { getMediaKitCoverageBlockers } from "../../scripts/verify-production-ready";
+
 function runGuard(environment: { readonly NEXT_PUBLIC_SITE_URL?: string }) {
   return spawnSync(process.execPath, ["--import", "tsx", "scripts/verify-production-ready.ts"], {
     cwd: process.cwd(),
     encoding: "utf8",
     env: {
       ...process.env,
+      VERCEL_ENV: "production",
       NEXT_PUBLIC_SITE_VISIBILITY: "public",
       ...environment,
     },
@@ -14,7 +17,38 @@ function runGuard(environment: { readonly NEXT_PUBLIC_SITE_URL?: string }) {
 }
 
 describe("public release guard", () => {
-  it("skips production-only checks for a private preview", () => {
+  it("requires the exact media-kit kind and language coverage", () => {
+    const complete = [
+      { kind: "brandbook", language: "multi" },
+      { kind: "logo-pack", language: "multi" },
+      { kind: "brochure", language: "en" },
+      { kind: "brochure", language: "it" },
+      { kind: "brochure", language: "he" },
+    ] as const;
+
+    expect(getMediaKitCoverageBlockers([])).toEqual([
+      "media kit is missing required asset brandbook:multi",
+      "media kit is missing required asset logo-pack:multi",
+      "media kit is missing required asset brochure:en",
+      "media kit is missing required asset brochure:it",
+      "media kit is missing required asset brochure:he",
+    ]);
+    expect(getMediaKitCoverageBlockers(complete.slice(0, 4))).toEqual([
+      "media kit is missing required asset brochure:he",
+    ]);
+    expect(getMediaKitCoverageBlockers([...complete, complete[2]])).toEqual([
+      "media kit has duplicate required asset brochure:en",
+    ]);
+    expect(
+      getMediaKitCoverageBlockers([
+        ...complete,
+        { kind: "brandbook", language: "en" },
+      ]),
+    ).toEqual(["media kit has unexpected asset brandbook:en"]);
+    expect(getMediaKitCoverageBlockers(complete)).toEqual([]);
+  });
+
+  it("skips production-only checks for local and preview builds", () => {
     const result = spawnSync(
       process.execPath,
       ["--import", "tsx", "scripts/verify-production-ready.ts"],
@@ -23,13 +57,14 @@ describe("public release guard", () => {
         encoding: "utf8",
         env: {
           ...process.env,
+          VERCEL_ENV: "preview",
           NEXT_PUBLIC_SITE_VISIBILITY: "private",
         },
       },
     );
 
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain("private preview mode");
+    expect(result.stdout).toContain("local/preview mode");
   });
 
   it("rejects missing, temporary and reserved canonical origins", () => {
@@ -61,5 +96,10 @@ describe("public release guard", () => {
     expect(result.stderr).toContain("published works are not publication-ready");
     expect(result.stderr).toContain("products are not publication-ready");
     expect(result.stderr).toContain("commission inquiry delivery remains local-draft only");
+    expect(result.stderr).toContain("media kit asset brand-asset-brandbook-v1 remains draft");
+    expect(result.stderr).toContain("has unapproved rights");
+    expect(result.stderr).toContain(
+      "brand source brand-source-pesh-cargo-wordmark-902x563 is not approved",
+    );
   });
 });

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { cvEntries, media, products, sources, works } from "@/content/mock";
+import {
+  brandAssets,
+  cvEntries,
+  media,
+  mediaKitAssets,
+  products,
+  sources,
+  works,
+} from "@/content/mock";
 import type { LocalizedText } from "@/domain/content";
 import { locales } from "@/i18n";
 
@@ -98,6 +106,55 @@ describe("mock content integrity", () => {
       expectCompleteTranslation(product.description);
       expectCompleteTranslation(product.edition);
     }
+  });
+
+  it("keeps the media kit typed, versioned and draft-only", () => {
+    const sourceIds = new Set([
+      ...Object.values(media).map((asset) => asset.id),
+      ...brandAssets.map((asset) => asset.id),
+    ]);
+
+    expect(mediaKitAssets).toHaveLength(5);
+    expectUnique(mediaKitAssets.map((asset) => asset.id));
+    expectUnique(mediaKitAssets.map((asset) => asset.fileName));
+    expectUnique(mediaKitAssets.map((asset) => asset.href));
+
+    for (const asset of mediaKitAssets) {
+      expect(asset.approvalStatus).toBe("draft");
+      expect(asset.revision).toMatch(/^\d+\.\d+$/u);
+      expect(asset.fileName).toMatch(/-v\d+-\d{4}-\d{2}\.(?:pdf|zip)$/u);
+      expect(asset.href).toBe(`/downloads/pesh/${asset.fileName}`);
+      expect(asset.byteSize).toBeGreaterThan(0);
+      expect(asset.sha256).toMatch(/^[a-f0-9]{64}$/u);
+      expect(asset.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
+      expectCompleteTranslation(asset.title);
+      expectCompleteTranslation(asset.description);
+      expect(asset.sourceMediaIds.length).toBeGreaterThan(0);
+      expect(
+        asset.sourceMediaIds.every((sourceId) => sourceIds.has(sourceId)),
+      ).toBe(true);
+
+      const extension = asset.mimeType === "application/pdf" ? ".pdf" : ".zip";
+      expect(asset.fileName.endsWith(extension)).toBe(true);
+    }
+  });
+
+  it("records the historical wordmark separately from downloadable files", () => {
+    expect(brandAssets).toEqual([
+      expect.objectContaining({
+        id: "brand-source-pesh-cargo-wordmark-902x563",
+        width: 902,
+        height: 563,
+        approvalStatus: "draft",
+      }),
+    ]);
+    expect(brandAssets[0]?.src).toBe(
+      "brand/pesh-logo-pack-v1-2026-08/reference/pesh-cargo-source-902x563.png",
+    );
+    expect(brandAssets[0]?.sourceUrl).toMatch(/^https:\/\/freight\.cargo\.site\//u);
+    expect(
+      mediaKitAssets.every((asset) => asset.sourceMediaIds.length > 0),
+    ).toBe(true);
   });
 
   it("keeps provenance, profile and CV translations complete", () => {

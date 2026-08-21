@@ -19,6 +19,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className={styles.bottom}>
         <span>PESH © {new Date().getFullYear()}</span>
         <span>{dictionary.footer.preview}</span>
+        <Link href={`/${locale}/media-kit`}>{dictionary.mediaKit.eyebrow}</Link>
         <a href="https://www.instagram.com/pesh_studio/" rel="noreferrer" target="_blank">
           Instagram ↗
         </a>

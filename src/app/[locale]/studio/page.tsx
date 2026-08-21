@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PageIntro } from "@/components/page-intro";
@@ -81,9 +82,14 @@ export default async function StudioPage({ params }: StudioPageProps) {
         </SectionReveal>
 
         <section className={styles.bio}>
-          <a className="button" href={profile.instagramUrl} target="_blank" rel="noreferrer">
-            {dictionary.studio.instagram} ↗
-          </a>
+          <div className={styles.actions}>
+            <Link className="button" href={`/${locale}/media-kit`}>
+              {dictionary.studio.mediaKitCta}
+            </Link>
+            <a className="button" href={profile.instagramUrl} target="_blank" rel="noreferrer">
+              {dictionary.studio.instagram} ↗
+            </a>
+          </div>
           <p>{profile.base}</p>
         </section>
 

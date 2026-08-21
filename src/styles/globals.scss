@@ -1,5 +1,6 @@
 :root {
   --font-instrument: "Instrument Sans Variable";
+  --font-hebrew: "Noto Sans Hebrew Variable";
   --canvas: #090908;
   --surface: #141412;
   --surface-raised: #1d1c19;
@@ -41,6 +42,10 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   text-rendering: optimizeLegibility;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-hebrew), var(--font-instrument), Arial, Helvetica, sans-serif;
 }
 
 a {

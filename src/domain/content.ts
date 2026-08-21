@@ -10,6 +10,41 @@ export type FactStatus = "verified" | "partially-verified" | "unconfirmed";
 
 export type RightsStatus = "approved" | "preview-only" | "unknown";
 
+export type AssetApprovalStatus = "draft" | "approved";
+
+export type MediaKitAssetKind = "brandbook" | "brochure" | "logo-pack";
+
+export interface BrandAssetRecord {
+  readonly id: string;
+  readonly src: string;
+  readonly sourceUrl: string;
+  readonly width: number;
+  readonly height: number;
+  readonly approvalStatus: AssetApprovalStatus;
+}
+
+export interface MediaKitAssetRecord {
+  readonly id: string;
+  readonly kind: MediaKitAssetKind;
+  readonly title: LocalizedText;
+  readonly description: LocalizedText;
+  readonly language: Locale | "multi";
+  readonly fileName: string;
+  readonly href: string;
+  readonly mimeType: "application/pdf" | "application/zip";
+  readonly byteSize: number;
+  readonly sha256: string;
+  readonly revision: string;
+  readonly updatedAt: string;
+  readonly approvalStatus: AssetApprovalStatus;
+  /** IDs resolved from the MediaAsset and BrandAssetRecord fixture registries. */
+  readonly sourceMediaIds: readonly (
+    | MediaAsset["id"]
+    | BrandAssetRecord["id"]
+  )[];
+  readonly sortOrder: number;
+}
+
 export type SourceKind = "artist" | "institution" | "editorial" | "social";
 
 export interface FocalPoint {
@@ -168,6 +203,12 @@ export interface LocalizedCvEntry
   readonly location: string;
 }
 
+export interface LocalizedMediaKitAsset
+  extends Omit<MediaKitAssetRecord, "title" | "description"> {
+  readonly title: string;
+  readonly description: string;
+}
+
 export interface WorkQuery {
   readonly medium?: WorkMedium | "all";
   readonly featured?: boolean;
@@ -188,4 +229,5 @@ export interface ContentRepository {
   getAdjacentWorks(locale: Locale, slug: string): Promise<AdjacentWorks>;
   listProducts(locale: Locale): Promise<readonly LocalizedProduct[]>;
   listCv(locale: Locale): Promise<readonly LocalizedCvEntry[]>;
+  listMediaKitAssets(locale: Locale): Promise<readonly LocalizedMediaKitAsset[]>;
 }

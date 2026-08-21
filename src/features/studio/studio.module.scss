@@ -58,6 +58,12 @@
   font-size: 1.15rem;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .cv {
   padding-block: clamp(4rem, 8vw, 8rem);
   border-block-start: 1px solid var(--line);

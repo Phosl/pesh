@@ -1,18 +1,24 @@
-import { readdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile, readdir, stat } from "node:fs/promises";
 import { isIP } from "node:net";
-import { resolve } from "node:path";
+import { basename, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import nextEnv from "@next/env";
 
 import {
+  brandAssets,
   cvEntries,
   media,
+  mediaKitAssets,
   products,
   works,
 } from "../src/content/mock/index";
 import type {
+  BrandAssetRecord,
   CvEntry,
   MediaAsset,
+  MediaKitAssetRecord,
   ProductRecord,
   WorkRecord,
 } from "../src/domain/content";
@@ -23,12 +29,160 @@ import {
 import { isInquiryDeliveryLive } from "../src/features/inquiry/status";
 
 const { loadEnvConfig } = nextEnv;
+
+type MediaKitCoverageAsset = Pick<MediaKitAssetRecord, "kind" | "language">;
+
+const requiredMediaKitSlots = [
+  "brandbook:multi",
+  "logo-pack:multi",
+  "brochure:en",
+  "brochure:it",
+  "brochure:he",
+] as const;
+
+function mediaKitSlot(asset: MediaKitCoverageAsset): string {
+  return `${asset.kind}:${asset.language}`;
+}
+
+export function getMediaKitCoverageBlockers(
+  assets: readonly MediaKitCoverageAsset[],
+): readonly string[] {
+  const requiredSlots = new Set<string>(requiredMediaKitSlots);
+  const counts = new Map<string, number>();
+  const coverageBlockers: string[] = [];
+
+  for (const asset of assets) {
+    const slot = mediaKitSlot(asset);
+    counts.set(slot, (counts.get(slot) ?? 0) + 1);
+  }
+
+  for (const slot of requiredMediaKitSlots) {
+    const count = counts.get(slot) ?? 0;
+    if (count === 0) coverageBlockers.push(`media kit is missing required asset ${slot}`);
+    if (count > 1) coverageBlockers.push(`media kit has duplicate required asset ${slot}`);
+  }
+
+  for (const slot of counts.keys()) {
+    if (!requiredSlots.has(slot)) {
+      coverageBlockers.push(`media kit has unexpected asset ${slot}`);
+    }
+  }
+
+  return coverageBlockers;
+}
+
+const isDirectExecution =
+  process.argv[1] !== undefined &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectExecution) {
 loadEnvConfig(process.cwd());
 
 const isPublic = process.env.NEXT_PUBLIC_SITE_VISIBILITY === "public";
+const isProductionDeployment = process.env.VERCEL_ENV === "production";
+
+if (!isProductionDeployment) {
+  console.log("Release guard: local/preview mode; production-only checks skipped.");
+  process.exit(0);
+}
+
+const blockers: string[] = [];
+const contentMedia: readonly MediaAsset[] = Object.values(media);
+const mediaById = new Map(contentMedia.map((asset) => [asset.id, asset]));
+const contentBrandAssets: readonly BrandAssetRecord[] = brandAssets;
+const brandAssetById = new Map(
+  contentBrandAssets.map((asset) => [asset.id, asset]),
+);
+const contentMediaKitAssets: readonly MediaKitAssetRecord[] = mediaKitAssets;
+
+blockers.push(...getMediaKitCoverageBlockers(contentMediaKitAssets));
+
+function expectedExtension(asset: MediaKitAssetRecord): ".pdf" | ".zip" {
+  return asset.mimeType === "application/pdf" ? ".pdf" : ".zip";
+}
+
+function hasExpectedSignature(
+  asset: MediaKitAssetRecord,
+  contents: Uint8Array,
+): boolean {
+  if (asset.mimeType === "application/pdf") {
+    return Buffer.from(contents.subarray(0, 5)).toString("ascii") === "%PDF-";
+  }
+
+  return contents[0] === 0x50 && contents[1] === 0x4b;
+}
+
+for (const asset of contentMediaKitAssets) {
+  const label = `media kit asset ${asset.id}`;
+  const extension = expectedExtension(asset);
+  const isVersioned = /-v\d+(?:-\d{4}-\d{2})?\.(?:pdf|zip)$/u.test(
+    asset.fileName,
+  );
+
+  if (asset.approvalStatus !== "approved") {
+    blockers.push(`${label} remains draft`);
+  }
+  if (asset.byteSize <= 0) blockers.push(`${label} has no approved byte size`);
+  if (!/^[a-f0-9]{64}$/u.test(asset.sha256)) {
+    blockers.push(`${label} has no valid SHA-256`);
+  }
+  if (!/^\d+\.\d+$/u.test(asset.revision) || !isVersioned) {
+    blockers.push(`${label} does not use a versioned revision and filename`);
+  }
+  if (
+    !asset.fileName.endsWith(extension) ||
+    asset.href !== `/downloads/pesh/${asset.fileName}`
+  ) {
+    blockers.push(`${label} has inconsistent MIME, filename or download path`);
+  }
+  if (asset.sourceMediaIds.length === 0) {
+    blockers.push(`${label} has no source media`);
+  }
+
+  for (const sourceId of asset.sourceMediaIds) {
+    const source = mediaById.get(sourceId);
+    const brandSource = brandAssetById.get(sourceId);
+    if (!source && !brandSource) {
+      blockers.push(`${label} references missing source media ${sourceId}`);
+    } else if (source && source.rightsStatus !== "approved") {
+      blockers.push(`${label} source media ${sourceId} has unapproved rights`);
+    } else if (brandSource && brandSource.approvalStatus !== "approved") {
+      blockers.push(`${label} brand source ${sourceId} is not approved`);
+    }
+  }
+
+  if (basename(asset.fileName) !== asset.fileName) {
+    blockers.push(`${label} filename must not contain a path`);
+    continue;
+  }
+
+  const filePath = resolve("public/downloads/pesh", asset.fileName);
+  try {
+    const [fileInfo, contents] = await Promise.all([stat(filePath), readFile(filePath)]);
+    if (!fileInfo.isFile()) blockers.push(`${label} download path is not a file`);
+    if (fileInfo.size !== asset.byteSize) blockers.push(`${label} byte size does not match`);
+    const digest = createHash("sha256").update(contents).digest("hex");
+    if (digest !== asset.sha256) blockers.push(`${label} SHA-256 does not match`);
+    if (!hasExpectedSignature(asset, contents)) {
+      blockers.push(`${label} file signature does not match its MIME type`);
+    }
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+      blockers.push(`${label} file is missing`);
+    } else {
+      throw error;
+    }
+  }
+}
 
 if (!isPublic) {
-  console.log("Release guard: private preview mode; production-only checks skipped.");
+  if (blockers.length > 0) {
+    console.error("Production deployment blocked:");
+    for (const blocker of blockers) console.error(`- ${blocker}`);
+    process.exit(1);
+  }
+
+  console.log("Release guard: production media kit is ready.");
   process.exit(0);
 }
 
@@ -49,10 +203,8 @@ async function listPreviewFiles(): Promise<readonly string[]> {
 }
 
 const previewFiles = await listPreviewFiles();
-const blockers: string[] = [];
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 const contentCvEntries: readonly CvEntry[] = cvEntries;
-const contentMedia: readonly MediaAsset[] = Object.values(media);
 const contentProducts: readonly ProductRecord[] = products;
 const contentWorks: readonly WorkRecord[] = works;
 
@@ -164,3 +316,4 @@ if (blockers.length > 0) {
 }
 
 console.log("Release guard: no preview content blockers detected.");
+}

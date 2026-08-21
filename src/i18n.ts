@@ -1,4 +1,9 @@
-import type { Locale, LocalizedText, WorkMedium } from "@/domain/content";
+import type {
+  Locale,
+  LocalizedText,
+  MediaKitAssetKind,
+  WorkMedium,
+} from "@/domain/content";
 
 export const locales = ["en", "it", "he"] as const satisfies readonly Locale[];
 export const defaultLocale = "en" satisfies Locale;
@@ -78,6 +83,20 @@ export interface UiDictionary {
     readonly practice: string;
     readonly selectedCv: string;
     readonly instagram: string;
+    readonly mediaKitCta: string;
+  };
+  readonly mediaKit: {
+    readonly eyebrow: string;
+    readonly title: string;
+    readonly intro: string;
+    readonly draftBadge: string;
+    readonly draftNotice: string;
+    readonly download: string;
+    readonly unavailable: string;
+    readonly version: string;
+    readonly updated: string;
+    readonly fileDetails: string;
+    readonly kinds: Readonly<Record<MediaKitAssetKind, string>>;
   };
   readonly commissions: {
     readonly eyebrow: string;
@@ -190,6 +209,26 @@ const dictionaries = {
       practice: "Practice",
       selectedCv: "Selected CV & press",
       instagram: "Follow PESH on Instagram",
+      mediaKitCta: "Open the media kit",
+    },
+    mediaKit: {
+      eyebrow: "Media kit",
+      title: "PESH identity and press materials",
+      intro:
+        "Brand guidance, a concise artist brochure and logo exports prepared for editorial and professional use.",
+      draftBadge: "Draft",
+      draftNotice:
+        "Draft downloads are available for review only while the studio finalizes these files.",
+      download: "Download",
+      unavailable: "Download unavailable",
+      version: "Version",
+      updated: "Updated",
+      fileDetails: "File details",
+      kinds: {
+        brandbook: "Brand book",
+        brochure: "Brochure",
+        "logo-pack": "Logo pack",
+      },
     },
     commissions: {
       eyebrow: "Commissions",
@@ -301,6 +340,26 @@ const dictionaries = {
       practice: "Pratica",
       selectedCv: "CV e stampa selezionati",
       instagram: "Segui PESH su Instagram",
+      mediaKitCta: "Apri il media kit",
+    },
+    mediaKit: {
+      eyebrow: "Media kit",
+      title: "Identità PESH e materiali stampa",
+      intro:
+        "Linee guida del marchio, brochure sintetica dell’artista e logo preparati per uso editoriale e professionale.",
+      draftBadge: "Bozza",
+      draftNotice:
+        "I download in bozza sono disponibili solo per revisione mentre lo studio finalizza i file.",
+      download: "Scarica",
+      unavailable: "Download non disponibile",
+      version: "Versione",
+      updated: "Aggiornato",
+      fileDetails: "Dettagli del file",
+      kinds: {
+        brandbook: "Brand book",
+        brochure: "Brochure",
+        "logo-pack": "Pacchetto logo",
+      },
     },
     commissions: {
       eyebrow: "Commissioni",
@@ -413,6 +472,26 @@ const dictionaries = {
       practice: "פרקטיקה",
       selectedCv: "קורות חיים ותקשורת נבחרים",
       instagram: "PESH באינסטגרם",
+      mediaKitCta: "לערכת המדיה",
+    },
+    mediaKit: {
+      eyebrow: "ערכת מדיה",
+      title: "הזהות של PESH וחומרי עיתונות",
+      intro:
+        "הנחיות מותג, חוברת אמן תמציתית וקובצי לוגו שהוכנו לשימוש מערכתי ומקצועי.",
+      draftBadge: "טיוטה",
+      draftNotice:
+        "הורדות הטיוטה זמינות לעיון בלבד בזמן שהסטודיו משלים את הקבצים.",
+      download: "הורדה",
+      unavailable: "ההורדה אינה זמינה",
+      version: "גרסה",
+      updated: "עודכן",
+      fileDetails: "פרטי הקובץ",
+      kinds: {
+        brandbook: "ספר מותג",
+        brochure: "חוברת",
+        "logo-pack": "ערכת לוגו",
+      },
     },
     commissions: {
       eyebrow: "עבודות בהזמנה",

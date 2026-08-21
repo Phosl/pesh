@@ -45,6 +45,7 @@ describe("MockContentRepository", () => {
     const profile = await repository.getProfile("it");
     const products = await repository.listProducts("he");
     const cv = await repository.listCv("it");
+    const mediaKit = await repository.listMediaKitAssets("he");
 
     expect(work?.title).toBe("יד חרוצים 4");
     expect(work?.gallery[0]?.alt).toContain("ציור הקיר");
@@ -53,6 +54,13 @@ describe("MockContentRepository", () => {
     expect(products).toHaveLength(4);
     expect(products[0]?.name).toBe("עבודת קיר מקרמיקה");
     expect(cv[0]?.title).toBe("Dal municipio di Parigi ai muri di Gerusalemme");
+    expect(mediaKit).toHaveLength(3);
+    expect(mediaKit.map((asset) => asset.kind)).toEqual([
+      "brandbook",
+      "brochure",
+      "logo-pack",
+    ]);
+    expect(mediaKit[0]?.title).toBe("ספר המותג של PESH");
   });
 
   it("does not expose draft slugs and derives non-wrapping neighbours", async () => {
@@ -100,5 +108,8 @@ describe("locale helpers", () => {
     expect(getDictionary("en").nav.works).toBe("Works");
     expect(getDictionary("it").shop.demoNotice).toContain("Catalogo demo");
     expect(getDictionary("he").works.filters.ceramic).toBe("קרמיקה");
+    expect(getDictionary("en").mediaKit.kinds["logo-pack"]).toBe("Logo pack");
+    expect(getDictionary("it").mediaKit.kinds["logo-pack"]).toBe("Pacchetto logo");
+    expect(getDictionary("he").mediaKit.kinds["logo-pack"]).toBe("ערכת לוגו");
   });
 });

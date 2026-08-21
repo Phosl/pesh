@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { buildRobots } from "@/app/robots";
 import { buildSitemap } from "@/app/sitemap";
 import { MockContentRepository } from "@/server/content";
+import { mediaKitAssets } from "@/content/mock";
+import { areMediaKitAssetsPublicationReady } from "@/domain/publication";
 import { buildLlmsText } from "@/lib/llms";
 import {
   areProductsIndexable,
@@ -131,6 +133,19 @@ describe("SEO and GEO contracts", () => {
 
     expect(isWorkIndexable(approvedWork)).toBe(true);
     expect(isProductIndexable(approvedProduct)).toBe(true);
+  });
+
+  it("keeps media-kit pages blocked until every localized asset is approved", async () => {
+    const assets = await repository.listMediaKitAssets("en");
+    expect(areMediaKitAssetsPublicationReady(assets)).toBe(false);
+
+    const approved = mediaKitAssets.map((asset) => ({
+      ...asset,
+      approvalStatus: "approved" as const,
+      byteSize: 1024,
+      sha256: "a".repeat(64),
+    }));
+    expect(areMediaKitAssetsPublicationReady(approved)).toBe(true);
   });
 
   it("shares one artist entity and exposes only publication-ready artwork", async () => {

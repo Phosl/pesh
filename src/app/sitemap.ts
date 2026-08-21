@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 
+import { areMediaKitAssetsPublicationReady } from "@/domain/publication";
 import { locales } from "@/i18n";
 import { contentRepository } from "@/server/content";
+import { listAllMediaKitAssets } from "@/server/content/media-kit";
 import { isInquiryDeliveryLive } from "@/features/inquiry/status";
 import { areProductsIndexable, isWorkIndexable } from "@/lib/seo";
 import { absoluteUrl, isPublicSite, localeAlternates } from "@/lib/site";
@@ -15,6 +17,10 @@ export async function buildSitemap(
   const staticRoutes = ["", "/works", "/studio"];
   if (areProductsIndexable(products)) staticRoutes.push("/shop");
   if (isInquiryDeliveryLive()) staticRoutes.push("/commissions");
+  const allMediaKitAssets = await listAllMediaKitAssets(contentRepository);
+  if (areMediaKitAssetsPublicationReady(allMediaKitAssets)) {
+    staticRoutes.push("/media-kit");
+  }
   const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of locales) {

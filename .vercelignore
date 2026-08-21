@@ -1,0 +1,7 @@
+campaigns/
+brand/
+out/
+output/
+tmp/
+scripts/render-social-booklet.py
+scripts/render-social-kit.ts

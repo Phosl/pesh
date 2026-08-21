@@ -1,6 +1,13 @@
 node_modules/
 .next/
 out/
+output/
+tmp/
+brand/
+campaigns/
+public/downloads/pesh/
+scripts/render-social-booklet.py
+scripts/render-social-kit.ts
 .vercel/
 .env*
 !.env.example
