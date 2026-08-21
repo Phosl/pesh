@@ -6,6 +6,7 @@ import { PageIntro } from "@/components/page-intro";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { StructuredData } from "@/components/structured-data";
 import { getDictionary, isLocale } from "@/i18n";
+import { focalPointToObjectPosition } from "@/lib/media";
 import { buildPageMetadata, getSeoCopy } from "@/lib/seo";
 import { buildStudioStructuredData } from "@/lib/structured-data";
 import { contentRepository } from "@/server/content";
@@ -64,7 +65,7 @@ export default async function StudioPage({ params }: StudioPageProps) {
             height={studioImage.height}
             loading="eager"
             sizes="100vw"
-            style={{ objectPosition: `${studioImage.focalPoint.x}% ${studioImage.focalPoint.y}%` }}
+            style={{ objectPosition: focalPointToObjectPosition(studioImage.focalPoint) }}
           />
           <figcaption className={styles.caption}>
             <span>{studioImage.caption}</span>

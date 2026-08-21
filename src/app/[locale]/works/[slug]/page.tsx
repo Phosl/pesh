@@ -7,6 +7,7 @@ import type { CSSProperties } from "react";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { StructuredData } from "@/components/structured-data";
 import { getDictionary, isLocale, locales } from "@/i18n";
+import { focalPointToObjectPosition } from "@/lib/media";
 import {
   buildPageMetadata,
   getApprovedWorkImage,
@@ -101,7 +102,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
             height={primaryImage.height}
             loading="eager"
             sizes="100vw"
-            style={{ objectPosition: `${primaryImage.focalPoint.x}% ${primaryImage.focalPoint.y}%` }}
+            style={{ objectPosition: focalPointToObjectPosition(primaryImage.focalPoint) }}
           />
           <figcaption className={styles.mediaNote}>
             <span>{primaryImage.caption}</span>
@@ -130,7 +131,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
                   width={image.width}
                   height={image.height}
                   sizes="100vw"
-                  style={{ objectPosition: `${image.focalPoint.x}% ${image.focalPoint.y}%` }}
+                  style={{ objectPosition: focalPointToObjectPosition(image.focalPoint) }}
                 />
                 <figcaption className={styles.mediaNote}>
                   <span>{image.caption}</span>

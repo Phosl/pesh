@@ -75,7 +75,7 @@ test.describe("localized portfolio navigation", () => {
     await expect(
       filters.getByRole("link", { name: "Murals", exact: true }),
     ).toHaveAttribute("aria-current", "page");
-    await expect(page.locator("main article")).toHaveCount(4);
+    await expect(page.locator("main article")).toHaveCount(7);
     await expect(
       page.getByRole("heading", { level: 2, name: "Ceramic Wall Study" }),
     ).toHaveCount(0);

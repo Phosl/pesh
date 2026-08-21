@@ -1,8 +1,81 @@
 import type { SourceRecord } from "@/domain/content";
 
 const accessedAt = "2026-08-20";
+const officialPortfolioAccessedAt = "2026-08-21";
 
 export const sources = {
+  officialPortfolio: {
+    id: "source-pesh-official-portfolio",
+    label: "Official portfolio and artist statement",
+    publisher: "PESH Studio",
+    url: "https://pesh-studio.com/",
+    kind: "artist",
+    accessedAt: officialPortfolioAccessedAt,
+  },
+  bueinaNujidat: {
+    id: "source-pesh-official-bueina-nujidat-2024",
+    label: "BUEINA NUJIDAT 2024",
+    publisher: "PESH Studio",
+    url: "https://pesh-studio.com/page-1",
+    kind: "artist",
+    accessedAt: officialPortfolioAccessedAt,
+  },
+  oliveTreeWallArt: {
+    id: "source-wallart-olive-tree-bueina-2024",
+    label: "Olive Tree",
+    publisher: "Survey of Wall Art in Israel",
+    url: "https://www.wallart.org.il/artworks/%D7%A2%D7%A5-%D7%94%D7%96%D7%99%D7%AA-6/",
+    kind: "institution",
+    accessedAt: officialPortfolioAccessedAt,
+  },
+  haifa2024: {
+    id: "source-pesh-official-haifa-2024",
+    label: "Haifa 2024",
+    publisher: "PESH Studio",
+    url: "https://pesh-studio.com/page-5",
+    kind: "artist",
+    accessedAt: officialPortfolioAccessedAt,
+  },
+  massifFrankfurt: {
+    id: "source-pesh-official-massif-frankfurt-2025",
+    label: "Massif e Frankfurt 2025",
+    publisher: "PESH Studio",
+    url: "https://pesh-studio.com/page-1-copy-copy",
+    kind: "artist",
+    accessedAt: officialPortfolioAccessedAt,
+  },
+  paceESaluteArticle: {
+    id: "source-rhein-main-pace-e-salute-2025",
+    label: "Frankfurt: Massif E bekommt neue Fassade",
+    publisher: "Rhein Main Verlag",
+    url: "https://www.rheinmainverlag.de/2025/07/23/frankfurt-massif-e-bekommt-neue-fassade/",
+    kind: "editorial",
+    accessedAt: officialPortfolioAccessedAt,
+  },
+  greekHouseFrankfurt: {
+    id: "source-pesh-official-greek-house-frankfurt-2021",
+    label: "Greek House Frankfurt 2021",
+    publisher: "PESH Studio",
+    url: "https://pesh-studio.com/page-2",
+    kind: "artist",
+    accessedAt: officialPortfolioAccessedAt,
+  },
+  freshPaint2018: {
+    id: "source-pesh-official-fresh-paint-2018",
+    label: "Fresh Paint 2018",
+    publisher: "PESH Studio",
+    url: "https://pesh-studio.com/page-3",
+    kind: "artist",
+    accessedAt: officialPortfolioAccessedAt,
+  },
+  freshPaintMako: {
+    id: "source-mako-fresh-paint-2018",
+    label: "What to expect at Fresh Paint 2018",
+    publisher: "mako living",
+    url: "https://www.mako.co.il/living-home-styling/accessories/Article-8efb6c49e49b261006.htm",
+    kind: "editorial",
+    accessedAt: officialPortfolioAccessedAt,
+  },
   public1: {
     id: "source-public1-pesh",
     label: "PESH artist page",
@@ -10,6 +83,14 @@ export const sources = {
     url: "https://www.thisispublic.net/artist-page-peshhh",
     kind: "artist",
     accessedAt,
+  },
+  peshJerusalemSurvey: {
+    id: "source-wallart-pesh-jerusalem-works",
+    label: "Pesh – works in Jerusalem",
+    publisher: "Survey of Wall Art in Israel",
+    url: "https://www.wallart.org.il/artworks/pesh-%D7%9E%D7%A7%D7%91%D7%A5-%D7%A6%D7%99%D7%95%D7%A8%D7%99%D7%9D/",
+    kind: "institution",
+    accessedAt: officialPortfolioAccessedAt,
   },
   imagineFrankfurt: {
     id: "source-murals-art-frankfurt-imagine",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HeroReveal } from "@/components/hero/hero-reveal";
 import type { Locale, LocalizedWork } from "@/domain/content";
 import { getDictionary } from "@/i18n";
+import { focalPointToObjectPosition } from "@/lib/media";
 
 import { HeroScene } from "./hero-scene";
 import styles from "./home.module.scss";
@@ -43,7 +44,7 @@ export function HomeHero({ locale, work }: { locale: Locale; work: LocalizedWork
                 height={image.height}
                 sizes="(min-width: 48rem) 62vw, 100vw"
                 preload
-                style={{ objectPosition: `${image.focalPoint.x}% ${image.focalPoint.y}%` }}
+                style={{ objectPosition: focalPointToObjectPosition(image.focalPoint) }}
               />
             ) : null}
             <span className={styles.artworkCaption}>

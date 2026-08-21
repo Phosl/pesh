@@ -4,6 +4,11 @@ These files are included solely in the private PESH review deployment. They are 
 
 | File | Source | Current credit | Status |
 | --- | --- | --- | --- |
+| `bueina-nujidat-2024.jpg` | https://pesh-studio.com/page-1 | PESH Studio archive · photographer to be confirmed | preview-only |
+| `haifa-2024.jpg` | https://pesh-studio.com/page-5 | PESH Studio archive · photographer to be confirmed | preview-only |
+| `massif-frankfurt-2025.jpg` | https://pesh-studio.com/page-1-copy-copy | PESH Studio archive · photographer to be confirmed | preview-only |
+| `greek-house-frankfurt-2021.jpg` | https://pesh-studio.com/page-2 | PESH Studio archive · photographer to be confirmed | preview-only |
+| `fresh-paint-2018.jpg` | https://pesh-studio.com/page-3 | PESH Studio archive · photographer to be confirmed | preview-only |
 | `yad-haruzim.jpg` | https://www.thisispublic.net/artist-page-peshhh | Pesh Visuals / Public1 | preview-only |
 | `sirkin-21.jpg` | https://www.thisispublic.net/artist-page-peshhh | Pesh Visuals / Public1 | preview-only |
 | `armon-hanatziv.jpg` | https://www.thisispublic.net/artist-page-peshhh | Pesh Visuals / Public1 | preview-only |

@@ -236,6 +236,10 @@
     grid-row: 1;
   }
 
+  .heroCopy > p {
+    max-width: 30ch;
+  }
+
   .heroArtwork {
     min-height: min(68vh, 48rem);
     grid-column: 6 / -1;

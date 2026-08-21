@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import type { LocalizedMediaAsset } from "@/domain/content";
+import { focalPointToObjectPosition } from "@/lib/media";
 
 interface MediaImageProps {
   asset: LocalizedMediaAsset;
@@ -17,7 +18,7 @@ export function MediaImage({ asset, eager = false, sizes }: MediaImageProps) {
       height={asset.height}
       loading={eager ? "eager" : "lazy"}
       sizes={sizes}
-      style={{ objectPosition: `${asset.focalPoint.x}% ${asset.focalPoint.y}%` }}
+      style={{ objectPosition: focalPointToObjectPosition(asset.focalPoint) }}
     />
   );
 }

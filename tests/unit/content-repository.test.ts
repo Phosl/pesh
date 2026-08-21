@@ -10,10 +10,13 @@ describe("MockContentRepository", () => {
     const published = await repository.listWorks("en");
 
     expect(published.map((work) => work.slug)).toEqual([
+      "bueina-nujidat-2024",
+      "massif-frankfurt-2025",
+      "imagine-frankfurt",
+      "fresh-paint-2018",
       "yad-haruzim-4",
       "sirkin-21",
       "armon-hanatziv",
-      "imagine-frankfurt",
       "ceramic-wall-study-2026",
       "spray-on-mdf-2018",
     ]);
@@ -28,7 +31,7 @@ describe("MockContentRepository", () => {
     const prints = await repository.listWorks("it", { medium: "print" });
     const featured = await repository.listWorks("it", { featured: true });
 
-    expect(murals).toHaveLength(4);
+    expect(murals).toHaveLength(7);
     expect(murals.every((work) => work.medium === "mural")).toBe(true);
     expect(ceramics.map((work) => work.slug)).toEqual([
       "ceramic-wall-study-2026",
@@ -58,10 +61,10 @@ describe("MockContentRepository", () => {
     ).resolves.toBeNull();
 
     await expect(
-      repository.getAdjacentWorks("en", "yad-haruzim-4"),
+      repository.getAdjacentWorks("en", "bueina-nujidat-2024"),
     ).resolves.toMatchObject({
       previous: null,
-      next: { slug: "sirkin-21" },
+      next: { slug: "massif-frankfurt-2025" },
     });
     await expect(
       repository.getAdjacentWorks("en", "spray-on-mdf-2018"),

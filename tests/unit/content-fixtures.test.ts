@@ -19,13 +19,16 @@ describe("mock content integrity", () => {
     expectUnique(works.map((work) => work.id));
     expectUnique(works.map((work) => work.slug));
     expect(works.filter((work) => work.editorialStatus === "published")).toHaveLength(
-      6,
+      9,
     );
 
     const slugs = new Set(works.map((work) => work.slug));
-    expect(slugs.size).toBe(8);
+    expect(slugs.size).toBe(11);
     expect(slugs).toEqual(
       new Set([
+        "bueina-nujidat-2024",
+        "massif-frankfurt-2025",
+        "fresh-paint-2018",
         "yad-haruzim-4",
         "sirkin-21",
         "armon-hanatziv",

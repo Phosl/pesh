@@ -11,17 +11,17 @@ export const siteProfile = {
     he: "תל אביב, ישראל",
   },
   biography: {
-    en: "Lior Bentov, known as PESH, is a multidisciplinary artist based in Tel Aviv. His work moves between public spaces, museums, digital platforms and the studio.",
-    it: "Lior Bentov, conosciuto come PESH, è un artista multidisciplinare con base a Tel Aviv. Il suo lavoro attraversa spazi pubblici, musei, piattaforme digitali e studio.",
-    he: "ליאור בנטוב, המכונה PESH, הוא אמן רב־תחומי המתגורר בתל אביב. עבודתו נעה בין מרחבים ציבוריים, מוזיאונים, פלטפורמות דיגיטליות והסטודיו.",
+    en: "PESH is a multidisciplinary artist working across murals, painting, sculpture and installation. Born in Ukraine and raised in Israel, his work develops a consistent language of geometric form and color across studio works and large-scale interventions in architectural and public space, including projects in Frankfurt, Paris, New York and Jerusalem.",
+    it: "PESH è un artista multidisciplinare che lavora tra murales, pittura, scultura e installazione. Nato in Ucraina e cresciuto in Israele, sviluppa un linguaggio coerente di forme geometriche e colore, applicato sia alle opere in studio sia a interventi di grande scala nello spazio architettonico e pubblico, con progetti a Francoforte, Parigi, New York e Gerusalemme.",
+    he: "PESH הוא אמן רב־תחומי הפועל בציורי קיר, ציור, פיסול ומיצב. הוא נולד באוקראינה וגדל בישראל, ובעבודתו מפתח שפה עקבית של צורה גאומטרית וצבע, המופיעה הן בעבודות סטודיו והן בהתערבויות רחבות־היקף במרחבים אדריכליים וציבוריים, ובהן פרויקטים בפרנקפורט, פריז, ניו יורק וירושלים.",
   },
   practice: {
-    en: "PESH works with a self-defined system of balance, weight and color, adapting it to the architecture and atmosphere already present in each place. Across monumental murals and intimate objects, structure becomes a way to connect artwork, setting and viewer.",
-    it: "PESH lavora con un sistema personale di equilibrio, peso e colore, adattandolo all’architettura e all’atmosfera già presenti in ogni luogo. Dai murales monumentali agli oggetti più intimi, la struttura diventa un modo per mettere in relazione opera, contesto e osservatore.",
-    he: "PESH עובד עם מערכת אישית של איזון, משקל וצבע ומתאים אותה לאדריכלות ולאווירה שכבר קיימות בכל מקום. מציורי קיר מונומנטליים ועד אובייקטים אינטימיים, המבנה מחבר בין היצירה, הסביבה והצופה.",
+    en: "PESH engages with architecture as both surface and structure. Western minimalist poster design and Soviet constructivism inform compositions built from geometric systems and carefully calibrated color relationships. Works typically begin in the studio through reduction and precise adjustment, then extend onto buildings, streets and public space in response to each site’s scale, proportion and material. In dense and often chaotic urban environments, strict geometry and subtle organic references introduce order, balance and harmony.",
+    it: "PESH considera l’architettura insieme come superficie e struttura. Il design occidentale del manifesto minimalista e il costruttivismo sovietico informano composizioni costruite attraverso sistemi geometrici e rapporti cromatici calibrati. Le opere nascono di norma in studio, tramite riduzione e regolazioni precise, per poi estendersi su edifici, strade e spazi pubblici in risposta a scala, proporzioni e materia del luogo. Nei contesti urbani densi e spesso caotici, geometrie rigorose e sottili richiami organici introducono ordine, equilibrio e armonia.",
+    he: "PESH מתייחס לאדריכלות הן כמשטח והן כמבנה. עיצוב כרזות מינימליסטי מערבי וקונסטרוקטיביזם סובייטי משפיעים על קומפוזיציות הבנויות ממערכות גאומטריות ומיחסי צבע מכוילים בקפידה. העבודות מתחילות לרוב בסטודיו, בתהליך של צמצום והתאמות מדויקות, ואז מתרחבות אל בניינים, רחובות ומרחבים ציבוריים בתגובה לקנה המידה, לפרופורציות ולחומר של כל אתר. בסביבות עירוניות צפופות ולעיתים כאוטיות, גאומטריה נוקשה ורמזים אורגניים עדינים מכניסים סדר, איזון והרמוניה.",
   },
   instagramUrl: "https://www.instagram.com/pesh_studio/",
-  sources: [sources.public1, sources.ynetProfile],
+  sources: [sources.officialPortfolio, sources.public1, sources.ynetProfile],
 } as const satisfies SiteProfile;
 
 export const cvEntries = [
