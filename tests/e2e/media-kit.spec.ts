@@ -4,30 +4,30 @@ const localizedRoutes = [
   {
     locale: "en",
     direction: "ltr",
-    heading: "PESH identity and press materials",
+    heading: "Brand and press downloads",
     badge: "Draft",
     brochure: "pesh-brochure-en-v1-2026-08.pdf",
   },
   {
     locale: "it",
     direction: "ltr",
-    heading: "Identità PESH e materiali stampa",
+    heading: "Download per stampa e partner",
     badge: "Bozza",
     brochure: "pesh-brochure-it-v1-2026-08.pdf",
   },
   {
     locale: "he",
     direction: "rtl",
-    heading: "הזהות של PESH וחומרי עיתונות",
+    heading: "הורדות לעיתונות ולשותפים",
     badge: "טיוטה",
     brochure: "pesh-brochure-he-v1-2026-08.pdf",
   },
 ] as const;
 
-test.describe("localized media kit", () => {
+test.describe("localized downloads", () => {
   for (const route of localizedRoutes) {
     test(`${route.locale} exposes review-only draft downloads`, async ({ page }) => {
-      await page.goto(`/${route.locale}/media-kit`);
+      await page.goto(`/${route.locale}/downloads`);
 
       await expect(page.locator("html")).toHaveAttribute("dir", route.direction);
       await expect(
@@ -58,17 +58,28 @@ test.describe("localized media kit", () => {
     });
   }
 
-  test("language switch and Studio/footer links preserve the media-kit route", async ({ page }) => {
+  test("navigation, language switch and Studio/footer links preserve the downloads route", async ({ page }) => {
     await page.goto("/en/studio");
-    await page.getByRole("link", { name: "Open the media kit" }).click();
-    await expect(page).toHaveURL(/\/en\/media-kit$/u);
+    await page.getByRole("link", { name: "Open downloads" }).click();
+    await expect(page).toHaveURL(/\/en\/downloads$/u);
+    await expect(
+      page.getByRole("navigation", { name: "Primary navigation" })
+        .getByRole("link", { name: "Downloads", exact: true }),
+    ).toHaveAttribute("aria-current", "page");
 
     await page.getByRole("link", { name: "HE", exact: true }).click();
-    await expect(page).toHaveURL(/\/he\/media-kit$/u);
+    await expect(page).toHaveURL(/\/he\/downloads$/u);
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 
     await page.locator("footer").scrollIntoViewIfNeeded();
-    await expect(page.locator('footer a[href="/he/media-kit"]')).toBeVisible();
+    await expect(page.locator('footer a[href="/he/downloads"]')).toBeVisible();
+  });
+
+  test("keeps the legacy media-kit URL as a permanent redirect", async ({ request }) => {
+    const response = await request.get("/it/media-kit", { maxRedirects: 0 });
+
+    expect(response.status()).toBe(308);
+    expect(response.headers().location).toBe("/it/downloads");
   });
 
   test("serves versioned files with download headers and a real missing-file 404", async ({

@@ -18,6 +18,7 @@ export interface UiDictionary {
     readonly shop: string;
     readonly studio: string;
     readonly commissions: string;
+    readonly downloads: string;
     readonly menu: string;
     readonly close: string;
   };
@@ -133,6 +134,7 @@ const dictionaries = {
       shop: "Available works",
       studio: "Studio",
       commissions: "Commissions",
+      downloads: "Downloads",
       menu: "Menu",
       close: "Close",
     },
@@ -209,11 +211,11 @@ const dictionaries = {
       practice: "Practice",
       selectedCv: "Selected CV & press",
       instagram: "Follow PESH on Instagram",
-      mediaKitCta: "Open the media kit",
+      mediaKitCta: "Open downloads",
     },
     mediaKit: {
-      eyebrow: "Media kit",
-      title: "PESH identity and press materials",
+      eyebrow: "Downloads",
+      title: "Brand and press downloads",
       intro:
         "Brand guidance, a concise artist brochure and logo exports prepared for editorial and professional use.",
       draftBadge: "Draft",
@@ -264,6 +266,7 @@ const dictionaries = {
       shop: "Opere disponibili",
       studio: "Studio",
       commissions: "Commissioni",
+      downloads: "Download",
       menu: "Menu",
       close: "Chiudi",
     },
@@ -340,11 +343,11 @@ const dictionaries = {
       practice: "Pratica",
       selectedCv: "CV e stampa selezionati",
       instagram: "Segui PESH su Instagram",
-      mediaKitCta: "Apri il media kit",
+      mediaKitCta: "Apri i download",
     },
     mediaKit: {
-      eyebrow: "Media kit",
-      title: "Identità PESH e materiali stampa",
+      eyebrow: "Download",
+      title: "Download per stampa e partner",
       intro:
         "Linee guida del marchio, brochure sintetica dell’artista e logo preparati per uso editoriale e professionale.",
       draftBadge: "Bozza",
@@ -396,6 +399,7 @@ const dictionaries = {
       shop: "עבודות זמינות",
       studio: "סטודיו",
       commissions: "עבודות בהזמנה",
+      downloads: "הורדות",
       menu: "תפריט",
       close: "סגירה",
     },
@@ -472,11 +476,11 @@ const dictionaries = {
       practice: "פרקטיקה",
       selectedCv: "קורות חיים ותקשורת נבחרים",
       instagram: "PESH באינסטגרם",
-      mediaKitCta: "לערכת המדיה",
+      mediaKitCta: "לפתיחת ההורדות",
     },
     mediaKit: {
-      eyebrow: "ערכת מדיה",
-      title: "הזהות של PESH וחומרי עיתונות",
+      eyebrow: "הורדות",
+      title: "הורדות לעיתונות ולשותפים",
       intro:
         "הנחיות מותג, חוברת אמן תמציתית וקובצי לוגו שהוכנו לשימוש מערכתי ומקצועי.",
       draftBadge: "טיוטה",

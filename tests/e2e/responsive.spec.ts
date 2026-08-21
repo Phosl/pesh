@@ -55,7 +55,7 @@ test.describe("responsive smoke", () => {
       await page.emulateMedia({ reducedMotion: "reduce" });
 
       for (const path of [
-        "/en/media-kit",
+        "/en/downloads",
         "/en/studio",
         "/en/works/ceramic-wall-study-2026",
       ]) {

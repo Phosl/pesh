@@ -83,7 +83,7 @@ export default async function StudioPage({ params }: StudioPageProps) {
 
         <section className={styles.bio}>
           <div className={styles.actions}>
-            <Link className="button" href={`/${locale}/media-kit`}>
+            <Link className="button" href={`/${locale}/downloads`}>
               {dictionary.studio.mediaKitCta}
             </Link>
             <a className="button" href={profile.instagramUrl} target="_blank" rel="noreferrer">

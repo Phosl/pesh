@@ -135,7 +135,7 @@ describe("SEO and GEO contracts", () => {
     expect(isProductIndexable(approvedProduct)).toBe(true);
   });
 
-  it("keeps media-kit pages blocked until every localized asset is approved", async () => {
+  it("keeps download pages blocked until every localized asset is approved", async () => {
     const assets = await repository.listMediaKitAssets("en");
     expect(areMediaKitAssetsPublicationReady(assets)).toBe(false);
 

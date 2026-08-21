@@ -19,7 +19,7 @@ export async function buildSitemap(
   if (isInquiryDeliveryLive()) staticRoutes.push("/commissions");
   const allMediaKitAssets = await listAllMediaKitAssets(contentRepository);
   if (areMediaKitAssetsPublicationReady(allMediaKitAssets)) {
-    staticRoutes.push("/media-kit");
+    staticRoutes.push("/downloads");
   }
   const entries: MetadataRoute.Sitemap = [];
 

@@ -111,5 +111,8 @@ describe("locale helpers", () => {
     expect(getDictionary("en").mediaKit.kinds["logo-pack"]).toBe("Logo pack");
     expect(getDictionary("it").mediaKit.kinds["logo-pack"]).toBe("Pacchetto logo");
     expect(getDictionary("he").mediaKit.kinds["logo-pack"]).toBe("ערכת לוגו");
+    expect(getDictionary("en").nav.downloads).toBe("Downloads");
+    expect(getDictionary("it").nav.downloads).toBe("Download");
+    expect(getDictionary("he").nav.downloads).toBe("הורדות");
   });
 });
