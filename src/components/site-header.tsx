@@ -2,17 +2,11 @@
 
 import { animated, useReducedMotion, useSpring } from "@react-spring/web";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
-import {
-  Suspense,
-  useEffect,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import type { Locale } from "@/domain/content";
-import { getDictionary, locales, localizePath } from "@/i18n";
+import { getDictionary } from "@/i18n";
 
 import styles from "./site-header.module.scss";
 
@@ -24,48 +18,6 @@ function setPageInert(isInert: boolean) {
   document.querySelectorAll<HTMLElement>("main, footer").forEach((element) => {
     element.inert = isInert;
   });
-}
-
-interface LanguageLinksProps {
-  currentLocale: Locale;
-  label: string;
-  onNavigate: () => void;
-  pathname: string;
-  suffix: string;
-}
-
-function LanguageLinks({ currentLocale, label, onNavigate, pathname, suffix }: LanguageLinksProps) {
-  return (
-    <nav className={styles.languages} aria-label={label}>
-      {locales.map((item) => (
-        <Link
-          key={item}
-          href={`${localizePath(pathname, item)}${suffix}`}
-          hrefLang={item}
-          lang={item}
-          aria-current={item === currentLocale ? "page" : undefined}
-          onClick={onNavigate}
-        >
-          {item.toUpperCase()}
-        </Link>
-      ))}
-    </nav>
-  );
-}
-
-function LanguageNavigation(props: Omit<LanguageLinksProps, "suffix">) {
-  const searchParams = useSearchParams();
-  const [hash, setHash] = useState("");
-
-  useEffect(() => {
-    const syncHash = () => setHash(window.location.hash);
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
-  }, [props.pathname]);
-
-  const query = searchParams.toString();
-  return <LanguageLinks {...props} suffix={`${query ? `?${query}` : ""}${hash}`} />;
 }
 
 export function SiteHeader({ locale }: SiteHeaderProps) {
@@ -190,24 +142,6 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
           </nav>
 
           <div className={styles.actions}>
-            <Suspense
-              fallback={(
-                <LanguageLinks
-                  currentLocale={locale}
-                  label={dictionary.common.languageNavigation}
-                  pathname={pathname}
-                  suffix=""
-                  onNavigate={() => closeMenu()}
-                />
-              )}
-            >
-              <LanguageNavigation
-                currentLocale={locale}
-                label={dictionary.common.languageNavigation}
-                pathname={pathname}
-                onNavigate={() => closeMenu()}
-              />
-            </Suspense>
             <button
               ref={menuButtonRef}
               className={styles.menuButton}

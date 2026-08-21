@@ -1,6 +1,6 @@
 import type { LocalizedSiteProfile, LocalizedWork } from "@/domain/content";
 import { isWorkPublicationReady } from "@/domain/publication";
-import { absoluteUrl, localeUrl, SITE_NAME } from "@/lib/site";
+import { localeUrl, SITE_NAME } from "@/lib/site";
 
 export function buildLlmsText(
   profile: LocalizedSiteProfile,
@@ -13,16 +13,14 @@ export function buildLlmsText(
     "",
     `> ${profile.biography}`,
     "",
-    `Canonical site: ${absoluteUrl("/")}`,
+    `Canonical site: ${localeUrl("en")}`,
     `Artist: ${profile.artistName}, also known as ${profile.name}`,
     `Based in: ${profile.base}`,
     `Official Instagram: ${profile.instagramUrl}`,
     "",
     "## Canonical pages",
     "",
-    `- [English home](${localeUrl("en")})`,
-    `- [Italian home](${localeUrl("it")})`,
-    `- [Hebrew home](${localeUrl("he")})`,
+    `- [Home](${localeUrl("en")})`,
     `- [Works archive](${localeUrl("en", "/works")})`,
     `- [Artist and studio](${localeUrl("en", "/studio")})`,
     "",

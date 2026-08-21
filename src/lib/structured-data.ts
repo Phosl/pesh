@@ -4,7 +4,7 @@ import type {
   LocalizedWork,
 } from "@/domain/content";
 import { isWorkPublicationReady } from "@/domain/publication";
-import { locales } from "@/i18n";
+import { publicLocales } from "@/i18n";
 import { absoluteUrl, localeUrl, SITE_NAME } from "@/lib/site";
 
 export type JsonLd = Readonly<Record<string, unknown>>;
@@ -100,10 +100,10 @@ function websiteEntity(): JsonLd {
   return {
     "@type": "WebSite",
     "@id": WEBSITE_ENTITY_ID,
-    url: absoluteUrl("/"),
+    url: localeUrl("en"),
     name: SITE_NAME,
     alternateName: "PESH Studio",
-    inLanguage: locales,
+    inLanguage: publicLocales,
     creator: { "@id": ARTIST_ENTITY_ID },
   };
 }

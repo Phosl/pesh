@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { getDictionary, getLocaleDirection, isLocale, localizePath } from "@/i18n";
+import {
+  contentLocales,
+  getDictionary,
+  isLocale,
+  publicLocales,
+} from "@/i18n";
 import { MockContentRepository } from "@/server/content";
 
 const repository = new MockContentRepository();
@@ -86,33 +91,19 @@ describe("MockContentRepository", () => {
   });
 });
 
-describe("locale helpers", () => {
-  it("recognizes supported locales and Hebrew direction", () => {
+describe("public locale contract", () => {
+  it("exposes English as the only public locale", () => {
+    expect(publicLocales).toEqual(["en"]);
+    expect(contentLocales).toEqual(["en", "it", "he"]);
     expect(isLocale("en")).toBe(true);
-    expect(isLocale("it")).toBe(true);
-    expect(isLocale("he")).toBe(true);
+    expect(isLocale("it")).toBe(false);
+    expect(isLocale("he")).toBe(false);
     expect(isLocale("de")).toBe(false);
-    expect(getLocaleDirection("he")).toBe("rtl");
-    expect(getLocaleDirection("it")).toBe("ltr");
   });
 
-  it("preserves route, query and hash when changing locale", () => {
-    expect(localizePath("/en/works/imagine?view=full#credits", "he")).toBe(
-      "/he/works/imagine?view=full#credits",
-    );
-    expect(localizePath("/works", "it")).toBe("/it/works");
-    expect(localizePath("/", "he")).toBe("/he/");
-  });
-
-  it("returns a complete dictionary for each locale", () => {
+  it("returns the complete English dictionary", () => {
     expect(getDictionary("en").nav.works).toBe("Works");
-    expect(getDictionary("it").shop.demoNotice).toContain("Catalogo demo");
-    expect(getDictionary("he").works.filters.ceramic).toBe("קרמיקה");
     expect(getDictionary("en").mediaKit.kinds["logo-pack"]).toBe("Logo pack");
-    expect(getDictionary("it").mediaKit.kinds["logo-pack"]).toBe("Pacchetto logo");
-    expect(getDictionary("he").mediaKit.kinds["logo-pack"]).toBe("ערכת לוגו");
     expect(getDictionary("en").nav.downloads).toBe("Downloads");
-    expect(getDictionary("it").nav.downloads).toBe("Download");
-    expect(getDictionary("he").nav.downloads).toBe("הורדות");
   });
 });

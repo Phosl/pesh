@@ -28,8 +28,6 @@ export function localeAlternates(pathname = "") {
 
   return {
     en: absoluteUrl(`/en${suffix}`),
-    it: absoluteUrl(`/it${suffix}`),
-    he: absoluteUrl(`/he${suffix}`),
     "x-default": absoluteUrl(`/en${suffix}`),
   };
 }

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("localized portfolio navigation", () => {
+test.describe("English portfolio navigation", () => {
   test("redirects the root route to the English home", async ({ page }) => {
     const response = await page.goto("/");
 
@@ -24,43 +24,37 @@ test.describe("localized portfolio navigation", () => {
       page.getByRole("link", { name: "Available works", exact: true }).first(),
     ).toBeVisible();
     await expect(page.locator("main article").first()).toBeVisible();
+    await expect(
+      page.getByRole("navigation", { name: "Languages" }),
+    ).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "IT", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "HE", exact: true })).toHaveCount(0);
   });
 
-  test("keeps the current work route while switching to Hebrew RTL", async ({ page }) => {
-    await page.goto("/en/works/sirkin-21");
+  test("permanently redirects retired locale URLs to their English equivalents", async ({
+    page,
+    request,
+  }) => {
+    const [italianHome, italianFilter, hebrewWork] = await Promise.all([
+      request.get("/it", { maxRedirects: 0 }),
+      request.get("/it/works?medium=ceramic", { maxRedirects: 0 }),
+      request.get("/he/works/sirkin-21", { maxRedirects: 0 }),
+    ]);
 
-    await page.getByRole("link", { name: "HE", exact: true }).click();
+    expect(italianHome.status()).toBe(308);
+    expect(italianHome.headers().location).toBe("/en");
+    expect(italianFilter.status()).toBe(308);
+    expect(italianFilter.headers().location).toBe("/en/works?medium=ceramic");
+    expect(hebrewWork.status()).toBe(308);
+    expect(hebrewWork.headers().location).toBe("/en/works/sirkin-21");
 
-    await expect(page).toHaveURL(/\/he\/works\/sirkin-21$/);
-    await expect(page.locator("html")).toHaveAttribute("lang", "he");
-    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-    await expect(page.getByRole("heading", { level: 1, name: "סירקין 21" })).toBeVisible();
-  });
+    const redirectedPage = await page.goto("/he/works/sirkin-21#credits");
+    expect(redirectedPage?.status()).toBe(200);
+    await expect(page).toHaveURL(/\/en\/works\/sirkin-21#credits$/u);
 
-  test("updates the language href after a client filter and preserves its hash", async ({ page }) => {
-    await page.goto("/en/works");
-
-    const filters = page.getByRole("navigation", {
-      name: "Works in public and private space",
-    });
-    await filters.getByRole("link", { name: "Ceramics", exact: true }).click();
-
-    await expect(page).toHaveURL(/\/en\/works\?medium=ceramic$/);
-
-    const hebrew = page.getByRole("link", { name: "HE", exact: true });
-    await expect(hebrew).toHaveAttribute("href", "/he/works?medium=ceramic");
-
-    await page.evaluate(() => {
-      window.location.hash = "main-content";
-    });
-    await expect(hebrew).toHaveAttribute(
-      "href",
-      "/he/works?medium=ceramic#main-content",
-    );
-    await hebrew.click();
-
-    await expect(page).toHaveURL(/\/he\/works\?medium=ceramic#main-content$/);
-    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    const missingPage = await page.goto("/he/not-a-pesh-route");
+    expect(missingPage?.status()).toBe(404);
+    await expect(page).toHaveURL(/\/en\/not-a-pesh-route$/u);
   });
 
   test("filters the archive and opens a stable work deep-link", async ({ page }) => {
@@ -92,7 +86,7 @@ test.describe("localized portfolio navigation", () => {
     await expect(page.getByRole("navigation", { name: "Project navigation" })).toBeVisible();
   });
 
-  test("returns real localized and global 404 responses", async ({ page }) => {
+  test("returns real English and global 404 responses", async ({ page }) => {
     const localizedResponse = await page.goto("/en/works/not-a-pesh-work");
 
     expect(localizedResponse?.status()).toBe(404);

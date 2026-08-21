@@ -26,35 +26,33 @@ import {
 const repository = new MockContentRepository();
 
 describe("SEO and GEO contracts", () => {
-  it("builds localized canonical, hreflang, Open Graph and Twitter metadata", () => {
-    const copy = getSeoCopy("he").works;
+  it("builds English canonical, Open Graph and Twitter metadata", () => {
+    const copy = getSeoCopy("en").works;
     const metadata = buildPageMetadata({
-      locale: "he",
+      locale: "en",
       pathname: "/works",
       title: copy.title,
       description: copy.description,
     });
 
     expect(metadata.title).toEqual({ absolute: copy.title });
-    expect(metadata.alternates?.canonical?.toString()).toMatch(/\/he\/works$/u);
-    expect(metadata.alternates?.languages).toMatchObject({
+    expect(metadata.alternates?.canonical?.toString()).toMatch(/\/en\/works$/u);
+    expect(metadata.alternates?.languages).toEqual({
       en: expect.stringMatching(/\/en\/works$/u),
-      it: expect.stringMatching(/\/it\/works$/u),
-      he: expect.stringMatching(/\/he\/works$/u),
       "x-default": expect.stringMatching(/\/en\/works$/u),
     });
     expect(metadata.openGraph).toMatchObject({
       title: copy.title,
       description: copy.description,
-      locale: "he_IL",
-      alternateLocale: ["en_US", "it_IT"],
+      locale: "en_US",
+      alternateLocale: [],
       siteName: "PESH",
     });
     expect(metadata.twitter).toMatchObject({
       card: "summary_large_image",
       title: copy.title,
     });
-    expect(JSON.stringify(metadata.twitter)).toContain("ציורי קיר");
+    expect(JSON.stringify(metadata.twitter)).toContain("Murals");
   });
 
   it("keeps private previews noindex and allows rich previews only in public mode", () => {
@@ -192,6 +190,10 @@ describe("SEO and GEO contracts", () => {
     expect(buildWorkStructuredData(imagine, profile, "en", "Works")).toBeNull();
     expect(JSON.stringify(home)).toContain(ARTIST_ENTITY_ID);
     expect(JSON.stringify(studio)).toContain(ARTIST_ENTITY_ID);
+    const homeGraph = home["@graph"] as readonly Record<string, unknown>[];
+    const website = homeGraph.find((entry) => entry["@type"] === "WebSite");
+    expect(website?.inLanguage).toEqual(["en"]);
+    expect(website?.url).toMatch(/\/en$/u);
     expect(currentCollection).toMatchObject({
       mainEntity: { numberOfItems: 0, itemListElement: [] },
     });
@@ -221,6 +223,8 @@ describe("SEO and GEO contracts", () => {
     expect(text).not.toContain("Imagine");
     expect(text).not.toContain("Yad Haruzim 4");
     expect(text).not.toContain("Ceramic Wall Study");
+    expect(text).not.toContain("Italian home");
+    expect(text).not.toContain("Hebrew home");
 
     const imagine = works.find((work) => work.slug === "imagine-frankfurt");
     if (!imagine) throw new Error("fixture record missing");
@@ -240,22 +244,22 @@ describe("SEO and GEO contracts", () => {
     await expect(buildSitemap(false)).resolves.toEqual([]);
 
     const publicSitemap = await buildSitemap(true);
-    expect(publicSitemap).toHaveLength(9);
+    expect(publicSitemap).toHaveLength(3);
     expect(publicSitemap.every((entry) => !entry.url.includes("/shop"))).toBe(true);
     expect(publicSitemap.every((entry) => !entry.url.includes("/commissions"))).toBe(true);
     expect(publicSitemap.every((entry) => !entry.url.includes("/works/imagine"))).toBe(true);
-    expect(publicSitemap[0]?.alternates?.languages).toMatchObject({
+    expect(publicSitemap.every((entry) => !entry.url.includes("/it"))).toBe(true);
+    expect(publicSitemap.every((entry) => !entry.url.includes("/he"))).toBe(true);
+    expect(publicSitemap[0]?.alternates?.languages).toEqual({
       en: expect.any(String),
-      it: expect.any(String),
-      he: expect.any(String),
       "x-default": expect.any(String),
     });
   });
 
-  it("writes concise, localized work titles", async () => {
-    const work = (await repository.listWorks("it"))[0];
+  it("writes concise English work titles", async () => {
+    const work = (await repository.listWorks("en"))[0];
     expect(work).toBeDefined();
     if (!work) throw new Error("fixture record missing");
-    expect(getWorkSeoTitle("it", work)).toMatch(/ di PESH$/u);
+    expect(getWorkSeoTitle("en", work)).toMatch(/ by PESH$/u);
   });
 });

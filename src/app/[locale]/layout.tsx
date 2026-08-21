@@ -4,11 +4,10 @@ import type { ReactNode } from "react";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { getDictionary, getLocaleDirection, isLocale, locales } from "@/i18n";
+import { getDictionary, isLocale, publicLocales } from "@/i18n";
 import { buildPageMetadata, getSeoCopy } from "@/lib/seo";
 import { SITE_NAME, siteUrl } from "@/lib/site";
 import "@fontsource-variable/instrument-sans";
-import "@fontsource-variable/noto-sans-hebrew";
 import "@/styles/globals.scss";
 
 interface LocaleLayoutProps {
@@ -17,7 +16,7 @@ interface LocaleLayoutProps {
 }
 
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
+  return publicLocales.map((locale) => ({ locale }));
 }
 
 export const viewport: Viewport = {
@@ -56,7 +55,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   if (!isLocale(locale)) notFound();
 
   return (
-    <html lang={locale} dir={getLocaleDirection(locale)} data-scroll-behavior="smooth">
+    <html lang={locale} dir="ltr" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#main-content">
           {getDictionary(locale).common.skipToContent}

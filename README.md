@@ -1,6 +1,6 @@
 # PESH Studio
 
-Private editorial preview for PESH: a trilingual portfolio, commission brief and request-only shop.
+Private editorial preview for PESH: an English-language portfolio, commission brief and request-only shop.
 
 ## Development
 
@@ -19,6 +19,6 @@ Preview deployments are `noindex`. `npm run verify:production` validates the res
 
 ## Search and answer engines
 
-Metadata, canonical URLs, hreflang, JSON-LD, sitemap and the optional `/llms.txt` are generated from the same typed content repository. In public mode, search-oriented AI crawlers are allowed while the independently controllable training crawlers `GPTBot` and `ClaudeBot` are blocked. `Google-Extended` remains under the general public rule because Google currently combines Gemini grounding and model-use controls; confirm that policy with the artist before launch.
+Metadata, canonical URLs, JSON-LD, sitemap and the optional `/llms.txt` are generated from the same typed content repository. In public mode, search-oriented AI crawlers are allowed while the independently controllable training crawlers `GPTBot` and `ClaudeBot` are blocked. `Google-Extended` remains under the general public rule because Google currently combines Gemini grounding and model-use controls; confirm that policy with the artist before launch.
 
 `llms.txt` is an auxiliary machine-readable index, not a ranking mechanism. Search Console, Bing Webmaster Tools and IndexNow remain launch tasks because they require the final public domain and verified ownership.

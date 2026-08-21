@@ -2,19 +2,19 @@ import { expect, test } from "@playwright/test";
 
 test.describe("SEO and GEO output", () => {
   test("returns a permanent default-locale redirect", async ({ request }) => {
-    const response = await request.get("/", { maxRedirects: 0 });
+    const response = await request.get("/?utm_source=preview", { maxRedirects: 0 });
 
     expect(response.status()).toBe(308);
-    expect(response.headers().location).toBe("/en");
+    expect(response.headers().location).toBe("/en?utm_source=preview");
   });
 
-  test("renders localized metadata and a stable profile entity", async ({ page }) => {
-    await page.goto("/he/studio");
+  test("renders English metadata and a stable profile entity", async ({ page }) => {
+    await page.goto("/en/studio");
 
-    await expect(page).toHaveTitle("ליאור בנטוב (PESH) — אמן וסטודיו");
+    await expect(page).toHaveTitle("Lior Bentov (PESH) — Artist & Studio");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
-      /ליאור בנטוב/u,
+      /Lior Bentov/u,
     );
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
@@ -22,7 +22,7 @@ test.describe("SEO and GEO output", () => {
     );
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute(
       "content",
-      "he_IL",
+      "en_US",
     );
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
       "content",
@@ -30,15 +30,21 @@ test.describe("SEO and GEO output", () => {
     );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      /\/he\/studio$/u,
+      /\/en\/studio$/u,
     );
 
     const alternates = page.locator('link[rel="alternate"][hreflang]');
-    await expect(alternates).toHaveCount(4);
+    await expect(alternates).toHaveCount(2);
+    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
+      "href",
+      /\/en\/studio$/u,
+    );
     await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute(
       "href",
       /\/en\/studio$/u,
     );
+    await expect(page.locator('link[hreflang="it"]')).toHaveCount(0);
+    await expect(page.locator('link[hreflang="he"]')).toHaveCount(0);
 
     const graph = await page
       .locator('script[type="application/ld+json"]')
@@ -60,10 +66,10 @@ test.describe("SEO and GEO output", () => {
     await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
   });
 
-  test("keeps the Hebrew wordmark inside a mobile viewport", async ({ page }) => {
+  test("keeps the English wordmark inside a mobile viewport without locale controls", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/he");
+    await page.goto("/en");
 
     const wordmark = page.locator("[data-wordmark]");
     const box = await wordmark.boundingBox();
@@ -71,9 +77,8 @@ test.describe("SEO and GEO output", () => {
     expect(box?.x ?? -1).toBeGreaterThanOrEqual(0);
     expect((box?.x ?? 0) + (box?.width ?? 361)).toBeLessThanOrEqual(360);
 
-    const heroTitle = page.locator("h1 span").nth(1);
-    await expect(heroTitle).toHaveCSS("letter-spacing", "normal");
-    await expect(heroTitle).toHaveCSS("text-transform", "none");
+    await expect(page.getByRole("link", { name: "IT", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "HE", exact: true })).toHaveCount(0);
   });
 
   test("keeps private crawler surfaces closed and excludes restricted works", async ({ request }) => {
@@ -94,6 +99,8 @@ test.describe("SEO and GEO output", () => {
     expect(llms.headers()["content-type"]).toContain("text/plain");
     const llmsText = await llms.text();
     expect(llmsText).toContain("No work records are cleared");
+    expect(llmsText).not.toContain("Italian home");
+    expect(llmsText).not.toContain("Hebrew home");
     expect(llmsText).not.toContain("Imagine");
     expect(llmsText).not.toContain("Sirkin 21");
 

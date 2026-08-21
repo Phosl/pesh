@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { areMediaKitAssetsPublicationReady } from "@/domain/publication";
-import { locales } from "@/i18n";
+import { publicLocales } from "@/i18n";
 import { contentRepository } from "@/server/content";
 import { listAllMediaKitAssets } from "@/server/content/media-kit";
 import { isInquiryDeliveryLive } from "@/features/inquiry/status";
@@ -23,7 +23,7 @@ export async function buildSitemap(
   }
   const entries: MetadataRoute.Sitemap = [];
 
-  for (const locale of locales) {
+  for (const locale of publicLocales) {
     for (const route of staticRoutes) {
       entries.push({
         url: absoluteUrl(`/${locale}${route}`),

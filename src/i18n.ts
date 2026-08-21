@@ -5,10 +5,14 @@ import type {
   WorkMedium,
 } from "@/domain/content";
 
-export const locales = ["en", "it", "he"] as const satisfies readonly Locale[];
-export const defaultLocale = "en" satisfies Locale;
-
-export type LocaleDirection = "ltr" | "rtl";
+export const contentLocales = [
+  "en",
+  "it",
+  "he",
+] as const satisfies readonly Locale[];
+export const publicLocales = ["en"] as const satisfies readonly Locale[];
+export type PublicLocale = (typeof publicLocales)[number];
+export const defaultLocale = "en" satisfies PublicLocale;
 
 export interface UiDictionary {
   readonly localeName: string;
@@ -37,7 +41,6 @@ export interface UiDictionary {
     readonly back: string;
     readonly skipToContent: string;
     readonly primaryNavigation: string;
-    readonly languageNavigation: string;
     readonly mobileNavigation: string;
     readonly gallery: string;
     readonly projectNavigation: string;
@@ -153,7 +156,6 @@ const dictionaries = {
       back: "Back",
       skipToContent: "Skip to content",
       primaryNavigation: "Primary navigation",
-      languageNavigation: "Languages",
       mobileNavigation: "Mobile navigation",
       gallery: "Gallery",
       projectNavigation: "Project navigation",
@@ -285,7 +287,6 @@ const dictionaries = {
       back: "Indietro",
       skipToContent: "Vai al contenuto",
       primaryNavigation: "Navigazione principale",
-      languageNavigation: "Lingue",
       mobileNavigation: "Navigazione mobile",
       gallery: "Galleria",
       projectNavigation: "Navigazione tra i progetti",
@@ -418,7 +419,6 @@ const dictionaries = {
       back: "חזרה",
       skipToContent: "דילוג לתוכן",
       primaryNavigation: "ניווט ראשי",
-      languageNavigation: "שפות",
       mobileNavigation: "ניווט לנייד",
       gallery: "גלריה",
       projectNavigation: "ניווט בין פרויקטים",
@@ -526,36 +526,15 @@ const dictionaries = {
   },
 } as const satisfies Readonly<Record<Locale, UiDictionary>>;
 
-export function isLocale(value: string): value is Locale {
-  return locales.some((locale) => locale === value);
+/** Checks locale prefixes exposed by the public App Router. */
+export function isLocale(value: string): value is PublicLocale {
+  return publicLocales.some((locale) => locale === value);
 }
 
 export function getDictionary(locale: Locale): UiDictionary {
   return dictionaries[locale];
 }
 
-export function getLocaleDirection(locale: Locale): LocaleDirection {
-  return locale === "he" ? "rtl" : "ltr";
-}
-
 export function localizeText(value: LocalizedText, locale: Locale): string {
   return value[locale] || value[defaultLocale];
-}
-
-export function localizePath(pathname: string, locale: Locale): string {
-  const suffixIndex = pathname.search(/[?#]/u);
-  const pathWithLeadingSlash =
-    suffixIndex === -1 ? pathname : pathname.slice(0, suffixIndex);
-  const suffix = suffixIndex === -1 ? "" : pathname.slice(suffixIndex);
-  const segments = (pathWithLeadingSlash || "/").split("/");
-
-  if (segments[0] !== "") segments.unshift("");
-
-  if (segments[1] && isLocale(segments[1])) {
-    segments[1] = locale;
-  } else {
-    segments.splice(1, 0, locale);
-  }
-
-  return `${segments.join("/") || "/"}${suffix}`;
 }

@@ -10,7 +10,7 @@ import {
   isProductPublicationReady,
   isWorkPublicationReady,
 } from "@/domain/publication";
-import { locales } from "@/i18n";
+import { publicLocales } from "@/i18n";
 import {
   absoluteUrl,
   ARTIST_NAME,
@@ -271,7 +271,7 @@ export function buildPageMetadata({
     ...defaultSocialImage,
     alt: defaultSocialAlt[locale],
   };
-  const alternateLocale = locales
+  const alternateLocale = publicLocales
     .filter((candidate) => candidate !== locale)
     .map((candidate) => openGraphLocales[candidate]);
 

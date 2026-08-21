@@ -8,6 +8,25 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: "/",
+        destination: "/en",
+        permanent: true,
+      },
+      {
+        source: "/:locale(it|he)/media-kit",
+        destination: "/en/downloads",
+        permanent: true,
+      },
+      {
+        source: "/:locale(it|he)/:path*",
+        destination: "/en/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     const downloadHeaders = {
       source: "/downloads/:path*",

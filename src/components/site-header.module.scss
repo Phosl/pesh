@@ -28,35 +28,13 @@
   display: none;
 }
 
-.actions,
-.languages {
+.actions {
   display: flex;
   align-items: center;
 }
 
 .actions {
   gap: 1rem;
-}
-
-.languages {
-  gap: 0.65rem;
-}
-
-.languages a {
-  display: grid;
-  min-width: 1.5rem;
-  min-height: 2.75rem;
-  place-items: center;
-  color: var(--text-muted);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-}
-
-.languages a[aria-current="page"] {
-  color: var(--accent);
-  text-decoration: underline;
 }
 
 .menuButton {

@@ -6,7 +6,7 @@ import type { CSSProperties } from "react";
 
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { StructuredData } from "@/components/structured-data";
-import { getDictionary, isLocale, locales } from "@/i18n";
+import { getDictionary, isLocale, publicLocales } from "@/i18n";
 import { focalPointToObjectPosition } from "@/lib/media";
 import {
   buildPageMetadata,
@@ -24,7 +24,9 @@ interface WorkPageProps {
 
 export async function generateStaticParams() {
   const works = await contentRepository.listWorks("en");
-  return locales.flatMap((locale) => works.map((work) => ({ locale, slug: work.slug })));
+  return publicLocales.flatMap((locale) =>
+    works.map((work) => ({ locale, slug: work.slug })),
+  );
 }
 
 export async function generateMetadata({ params }: WorkPageProps): Promise<Metadata> {
@@ -56,8 +58,8 @@ export default async function WorkPage({ params }: WorkPageProps) {
   if (!work) notFound();
 
   const dictionary = getDictionary(locale);
-  const backArrow = locale === "he" ? "→" : "←";
-  const nextArrow = locale === "he" ? "←" : "→";
+  const backArrow = "←";
+  const nextArrow = "→";
   const primaryImage = work.gallery[0];
   const projectStyle = {
     "--project-a": work.palette[0],

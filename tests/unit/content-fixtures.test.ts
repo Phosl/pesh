@@ -10,10 +10,10 @@ import {
   works,
 } from "@/content/mock";
 import type { LocalizedText } from "@/domain/content";
-import { locales } from "@/i18n";
+import { contentLocales } from "@/i18n";
 
 function expectCompleteTranslation(value: LocalizedText): void {
-  for (const locale of locales) {
+  for (const locale of contentLocales) {
     expect(value[locale].trim(), `missing ${locale} translation`).not.toBe("");
   }
 }
