@@ -23,6 +23,7 @@ import type {
   WorkRecord,
 } from "../src/domain/content";
 import {
+  canExposeDraftMediaKitAssets,
   isProductPublicationReady,
   isWorkPublicationReady,
 } from "../src/domain/publication";
@@ -80,6 +81,10 @@ loadEnvConfig(process.cwd());
 
 const isPublic = process.env.NEXT_PUBLIC_SITE_VISIBILITY === "public";
 const isProductionDeployment = process.env.VERCEL_ENV === "production";
+const allowDraftMediaKitAssets = canExposeDraftMediaKitAssets(
+  process.env.VERCEL_ENV,
+  process.env.NEXT_PUBLIC_SITE_VISIBILITY,
+);
 
 if (!isProductionDeployment) {
   console.log("Release guard: local/preview mode; production-only checks skipped.");
@@ -119,7 +124,7 @@ for (const asset of contentMediaKitAssets) {
     asset.fileName,
   );
 
-  if (asset.approvalStatus !== "approved") {
+  if (!allowDraftMediaKitAssets && asset.approvalStatus !== "approved") {
     blockers.push(`${label} remains draft`);
   }
   if (asset.byteSize <= 0) blockers.push(`${label} has no approved byte size`);
@@ -144,9 +149,17 @@ for (const asset of contentMediaKitAssets) {
     const brandSource = brandAssetById.get(sourceId);
     if (!source && !brandSource) {
       blockers.push(`${label} references missing source media ${sourceId}`);
-    } else if (source && source.rightsStatus !== "approved") {
+    } else if (
+      !allowDraftMediaKitAssets &&
+      source &&
+      source.rightsStatus !== "approved"
+    ) {
       blockers.push(`${label} source media ${sourceId} has unapproved rights`);
-    } else if (brandSource && brandSource.approvalStatus !== "approved") {
+    } else if (
+      !allowDraftMediaKitAssets &&
+      brandSource &&
+      brandSource.approvalStatus !== "approved"
+    ) {
       blockers.push(`${label} brand source ${sourceId} is not approved`);
     }
   }
@@ -182,7 +195,9 @@ if (!isPublic) {
     process.exit(1);
   }
 
-  console.log("Release guard: production media kit is ready.");
+  console.log(
+    "Release guard: private noindex production media kit integrity is ready; draft approvals remain pending.",
+  );
   process.exit(0);
 }
 

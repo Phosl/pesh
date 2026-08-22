@@ -36,6 +36,13 @@ interface ProductPublicationCandidate {
   readonly priceStatus: PriceStatus;
 }
 
+export function canExposeDraftMediaKitAssets(
+  vercelEnvironment: string | undefined,
+  siteVisibility: string | undefined,
+): boolean {
+  return vercelEnvironment !== "production" || siteVisibility !== "public";
+}
+
 export function isWorkPublicationReady(
   work: WorkPublicationCandidate,
 ): boolean {

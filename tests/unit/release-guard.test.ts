@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 
 import { getMediaKitCoverageBlockers } from "../../scripts/verify-production-ready";
+import { canExposeDraftMediaKitAssets } from "../../src/domain/publication";
 
 function runGuard(environment: { readonly NEXT_PUBLIC_SITE_URL?: string }) {
   return spawnSync(process.execPath, ["--import", "tsx", "scripts/verify-production-ready.ts"], {
@@ -17,6 +18,13 @@ function runGuard(environment: { readonly NEXT_PUBLIC_SITE_URL?: string }) {
 }
 
 describe("public release guard", () => {
+  it("exposes draft downloads only outside public production", () => {
+    expect(canExposeDraftMediaKitAssets("preview", "public")).toBe(true);
+    expect(canExposeDraftMediaKitAssets("production", "private")).toBe(true);
+    expect(canExposeDraftMediaKitAssets("production", undefined)).toBe(true);
+    expect(canExposeDraftMediaKitAssets("production", "public")).toBe(false);
+  });
+
   it("requires the exact media-kit kind and language coverage", () => {
     const complete = [
       { kind: "brandbook", language: "multi" },
@@ -65,6 +73,26 @@ describe("public release guard", () => {
 
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("local/preview mode");
+  });
+
+  it("allows integrity-checked drafts in private noindex production", () => {
+    const result = spawnSync(
+      process.execPath,
+      ["--import", "tsx", "scripts/verify-production-ready.ts"],
+      {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          VERCEL_ENV: "production",
+          NEXT_PUBLIC_SITE_VISIBILITY: "private",
+        },
+      },
+    );
+
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("private noindex production");
+    expect(result.stdout).toContain("draft approvals remain pending");
   });
 
   it("rejects missing, temporary and reserved canonical origins", () => {

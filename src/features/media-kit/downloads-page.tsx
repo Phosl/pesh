@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { SectionReveal } from "@/components/motion/section-reveal";
 import { PageIntro } from "@/components/page-intro";
 import type { Locale, LocalizedMediaKitAsset } from "@/domain/content";
-import { areMediaKitAssetsPublicationReady } from "@/domain/publication";
+import {
+  areMediaKitAssetsPublicationReady,
+  canExposeDraftMediaKitAssets,
+} from "@/domain/publication";
 import { getDictionary, isLocale } from "@/i18n";
 import { buildPageMetadata } from "@/lib/seo";
 import { contentRepository } from "@/server/content";
@@ -61,7 +64,10 @@ export async function DownloadsPage({ params }: DownloadsPageProps) {
   const dictionary = getDictionary(locale);
   const assets = await contentRepository.listMediaKitAssets(locale);
   const isReady = areMediaKitAssetsPublicationReady(assets);
-  const allowDraftDownloads = process.env.VERCEL_ENV !== "production";
+  const allowDraftDownloads = canExposeDraftMediaKitAssets(
+    process.env.VERCEL_ENV,
+    process.env.NEXT_PUBLIC_SITE_VISIBILITY,
+  );
 
   return (
     <div className={pageStyles.page}>
