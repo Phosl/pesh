@@ -225,6 +225,26 @@
 }
 
 @media (min-width: 48rem) {
+  .sectionHeading {
+    grid-template-columns: 1fr auto;
+  }
+
+  .discipline {
+    min-height: 14rem;
+    grid-template-columns: 4rem 1fr auto;
+  }
+
+  .practice {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .practice p,
+  .practice a {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 64rem) {
   .heroGrid {
     grid-template-columns: repeat(12, 1fr);
     padding-block-start: 3rem;
@@ -232,7 +252,7 @@
 
   .heroCopy {
     align-self: center;
-    grid-column: 1 / span 7;
+    grid-column: 1 / span 5;
     grid-row: 1;
   }
 
@@ -253,24 +273,6 @@
 
   .wordmark {
     margin-left: -0.06em;
-    font-size: clamp(8rem, 19vw, 20rem);
-  }
-
-  .sectionHeading {
-    grid-template-columns: 1fr auto;
-  }
-
-  .discipline {
-    min-height: 14rem;
-    grid-template-columns: 4rem 1fr auto;
-  }
-
-  .practice {
-    grid-template-columns: 1fr 2fr;
-  }
-
-  .practice p,
-  .practice a {
-    grid-column: 2;
+    font-size: clamp(8rem, 14vw, 16rem);
   }
 }

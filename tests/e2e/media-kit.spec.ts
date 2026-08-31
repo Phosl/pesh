@@ -33,14 +33,14 @@ test.describe("English downloads", () => {
     );
   });
 
-  test("navigation and Studio/footer links preserve the downloads route", async ({ page }) => {
+  test("keeps downloads in Studio and the footer, outside primary navigation", async ({ page }) => {
     await page.goto("/en/studio");
     await page.getByRole("link", { name: "Open downloads" }).click();
     await expect(page).toHaveURL(/\/en\/downloads$/u);
     await expect(
       page.getByRole("navigation", { name: "Primary navigation" })
         .getByRole("link", { name: "Downloads", exact: true }),
-    ).toHaveAttribute("aria-current", "page");
+    ).toHaveCount(0);
 
     await page.locator("footer").scrollIntoViewIfNeeded();
     await expect(page.locator('footer a[href="/en/downloads"]')).toBeVisible();

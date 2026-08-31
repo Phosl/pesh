@@ -26,7 +26,7 @@ export function WorkCard({ locale, work, index = 0 }: WorkCardProps) {
       <Link className={styles.cardLink} href={`/${locale}/works/${work.slug}`}>
         <figure className={styles.cardMedia}>
           {image ? (
-            <MediaImage asset={image} eager={index === 0} sizes="(min-width: 48rem) 48vw, 100vw" />
+            <MediaImage asset={image} sizes="(min-width: 48rem) 48vw, 100vw" />
           ) : null}
           <span className={styles.index} aria-hidden="true">
             {String(index + 1).padStart(2, "0")}

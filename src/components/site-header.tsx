@@ -103,7 +103,6 @@ export function SiteHeader({ locale }: SiteHeaderProps) {
     [dictionary.nav.shop, `/${locale}/shop`],
     [dictionary.nav.studio, `/${locale}/studio`],
     [dictionary.nav.commissions, `/${locale}/commissions`],
-    [dictionary.nav.downloads, `/${locale}/downloads`],
   ] as const;
   const isCurrentHref = (href: string) =>
     pathname === href || (href.endsWith("/works") && pathname.startsWith(`${href}/`));

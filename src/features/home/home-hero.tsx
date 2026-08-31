@@ -43,7 +43,7 @@ export function HomeHero({ locale, work }: { locale: Locale; work: LocalizedWork
                 width={image.width}
                 height={image.height}
                 sizes="(min-width: 48rem) 62vw, 100vw"
-                preload
+                loading="eager"
                 style={{ objectPosition: focalPointToObjectPosition(image.focalPoint) }}
               />
             ) : null}

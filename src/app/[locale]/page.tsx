@@ -63,7 +63,7 @@ export default async function HomePage({ params }: HomePageProps) {
           <h2 id="selected-works" className="section-title">{dictionary.home.selectedWorks}</h2>
           <Link className="button" href={`/${locale}/works`}>{dictionary.common.viewAllWorks}</Link>
         </div>
-        <WorkGrid locale={locale} works={featuredWorks.slice(0, 4)} />
+        <WorkGrid locale={locale} works={featuredWorks.filter((work) => work.id !== heroWork.id).slice(0, 4)} />
       </section>
 
       <SectionReveal>
