@@ -59,11 +59,13 @@ describe("MockContentRepository", () => {
     expect(products).toHaveLength(4);
     expect(products[0]?.name).toBe("עבודת קיר מקרמיקה");
     expect(cv[0]?.title).toBe("Dal municipio di Parigi ai muri di Gerusalemme");
-    expect(mediaKit).toHaveLength(3);
+    expect(mediaKit).toHaveLength(5);
     expect(mediaKit.map((asset) => asset.kind)).toEqual([
       "brandbook",
       "brochure",
       "logo-pack",
+      "video",
+      "instagram-kit",
     ]);
     expect(mediaKit[0]?.title).toBe("ספר המותג של PESH");
   });

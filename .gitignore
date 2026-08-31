@@ -5,7 +5,8 @@ output/
 tmp/
 brand/
 campaigns/
-public/downloads/pesh/
+public/downloads/pesh/*
+!public/downloads/pesh/pesh-instagram-kit-web-v1-2026-09.zip
 scripts/render-social-booklet.py
 scripts/render-social-kit.ts
 .vercel/

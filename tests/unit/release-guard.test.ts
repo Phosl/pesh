@@ -29,6 +29,8 @@ describe("public release guard", () => {
     const complete = [
       { kind: "brandbook", language: "multi" },
       { kind: "logo-pack", language: "multi" },
+      { kind: "video", language: "multi" },
+      { kind: "instagram-kit", language: "multi" },
       { kind: "brochure", language: "en" },
       { kind: "brochure", language: "it" },
       { kind: "brochure", language: "he" },
@@ -37,14 +39,16 @@ describe("public release guard", () => {
     expect(getMediaKitCoverageBlockers([])).toEqual([
       "media kit is missing required asset brandbook:multi",
       "media kit is missing required asset logo-pack:multi",
+      "media kit is missing required asset video:multi",
+      "media kit is missing required asset instagram-kit:multi",
       "media kit is missing required asset brochure:en",
       "media kit is missing required asset brochure:it",
       "media kit is missing required asset brochure:he",
     ]);
-    expect(getMediaKitCoverageBlockers(complete.slice(0, 4))).toEqual([
+    expect(getMediaKitCoverageBlockers(complete.slice(0, 6))).toEqual([
       "media kit is missing required asset brochure:he",
     ]);
-    expect(getMediaKitCoverageBlockers([...complete, complete[2]])).toEqual([
+    expect(getMediaKitCoverageBlockers([...complete, complete[4]])).toEqual([
       "media kit has duplicate required asset brochure:en",
     ]);
     expect(
@@ -128,6 +132,9 @@ describe("public release guard", () => {
     expect(result.stderr).toContain("has unapproved rights");
     expect(result.stderr).toContain(
       "brand source brand-source-pesh-cargo-wordmark-902x563 is not approved",
+    );
+    expect(result.stderr).toContain(
+      "private source media-massif-frankfurt-2025-video-process has unapproved rights",
     );
   });
 });

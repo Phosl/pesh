@@ -216,13 +216,13 @@ const dictionaries = {
       mediaKitCta: "Open downloads",
     },
     mediaKit: {
-      eyebrow: "Downloads",
-      title: "Brand and press downloads",
+      eyebrow: "Studio toolkit",
+      title: "Logo, website, video and Instagram",
       intro:
-        "Brand guidance, a concise artist brochure and logo exports prepared for editorial and professional use.",
+        "One working hub for the PESH identity, live portfolio, campaign film and September social kit.",
       draftBadge: "Draft",
       draftNotice:
-        "Draft downloads are available for review only while the studio finalizes these files.",
+        "Draft and rights-pending assets are available for review only while the studio finalizes files, credits and permissions.",
       download: "Download",
       unavailable: "Download unavailable",
       version: "Version",
@@ -232,6 +232,8 @@ const dictionaries = {
         brandbook: "Brand book",
         brochure: "Brochure",
         "logo-pack": "Logo pack",
+        video: "Video",
+        "instagram-kit": "Instagram kit",
       },
     },
     commissions: {
@@ -363,6 +365,8 @@ const dictionaries = {
         brandbook: "Brand book",
         brochure: "Brochure",
         "logo-pack": "Pacchetto logo",
+        video: "Video",
+        "instagram-kit": "Kit Instagram",
       },
     },
     commissions: {
@@ -495,6 +499,8 @@ const dictionaries = {
         brandbook: "ספר מותג",
         brochure: "חוברת",
         "logo-pack": "ערכת לוגו",
+        video: "וידאו",
+        "instagram-kit": "ערכת אינסטגרם",
       },
     },
     commissions: {

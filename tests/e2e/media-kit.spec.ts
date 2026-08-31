@@ -7,29 +7,53 @@ test.describe("English downloads", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await expect(
-      page.getByRole("heading", { level: 1, name: "Brand and press downloads" }),
+      page.getByRole("heading", { level: 1, name: "Logo, website, video and Instagram" }),
     ).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
       /noindex/u,
     );
     const cards = page.locator("main article");
-    await expect(cards).toHaveCount(3);
-    await expect(cards.getByText("Draft", { exact: true })).toHaveCount(3);
+    await expect(cards).toHaveCount(4);
+    await expect(page.getByText("Draft", { exact: true })).toHaveCount(5);
+
+    await expect(page.getByRole("link", { name: "Open PESH website" })).toHaveAttribute(
+      "href",
+      "/en",
+    );
+    const video = page.locator("video");
+    await expect(video).toHaveAttribute("controls", "");
+    await expect(video).toHaveAttribute("preload", "none");
+    await expect(video).toHaveAttribute(
+      "poster",
+      "/media/video/pesh-pace-e-salute-reel-poster-v1-2026-08.jpg",
+    );
+    await expect(video.locator("source")).toHaveAttribute(
+      "src",
+      "/media/video/pesh-pace-e-salute-reel-v1-2026-08.mp4",
+    );
 
     const links = page.locator("main a[download]");
-    await expect(links).toHaveCount(3);
+    await expect(links).toHaveCount(5);
     await expect(links.nth(0)).toHaveAttribute(
       "href",
-      "/downloads/pesh/pesh-brandbook-v1-2026-08.pdf",
+      "/media/video/pesh-pace-e-salute-reel-v1-2026-08.mp4",
     );
     await expect(links.nth(1)).toHaveAttribute(
       "href",
-      "/downloads/pesh/pesh-brochure-en-v1-2026-08.pdf",
+      "/downloads/pesh/pesh-brandbook-v1-2026-08.pdf",
     );
     await expect(links.nth(2)).toHaveAttribute(
       "href",
+      "/downloads/pesh/pesh-brochure-en-v1-2026-08.pdf",
+    );
+    await expect(links.nth(3)).toHaveAttribute(
+      "href",
       "/downloads/pesh/pesh-logo-pack-v1-2026-08.zip",
+    );
+    await expect(links.nth(4)).toHaveAttribute(
+      "href",
+      "/downloads/pesh/pesh-instagram-kit-web-v1-2026-09.zip",
     );
   });
 
@@ -64,9 +88,13 @@ test.describe("English downloads", () => {
   test("serves versioned files with download headers and a real missing-file 404", async ({
     request,
   }) => {
-    const [brandbook, logoPack, missing] = await Promise.all([
+    const [brandbook, logoPack, instagramKit, video, missing] = await Promise.all([
       request.get("/downloads/pesh/pesh-brandbook-v1-2026-08.pdf"),
       request.get("/downloads/pesh/pesh-logo-pack-v1-2026-08.zip"),
+      request.get("/downloads/pesh/pesh-instagram-kit-web-v1-2026-09.zip"),
+      request.get("/media/video/pesh-pace-e-salute-reel-v1-2026-08.mp4", {
+        headers: { Range: "bytes=0-1023" },
+      }),
       request.get("/downloads/pesh/not-a-pesh-file.pdf"),
     ]);
 
@@ -74,14 +102,24 @@ test.describe("English downloads", () => {
     expect(brandbook.headers()["content-type"]).toContain("application/pdf");
     expect(logoPack.status()).toBe(200);
     expect(logoPack.headers()["content-type"]).toContain("application/zip");
+    expect(instagramKit.status()).toBe(200);
+    expect(instagramKit.headers()["content-type"]).toContain("application/zip");
 
-    for (const response of [brandbook, logoPack]) {
+    for (const response of [brandbook, logoPack, instagramKit]) {
       expect(response.headers()["content-disposition"]).toBe("attachment");
       expect(response.headers()["cache-control"]).toContain("max-age=31536000");
       expect(response.headers()["cache-control"]).toContain("immutable");
       expect(response.headers()["x-content-type-options"]).toBe("nosniff");
       expect(response.headers()["x-robots-tag"]).toContain("noindex");
     }
+
+    expect(video.status()).toBe(206);
+    expect(video.headers()["content-type"]).toContain("video/mp4");
+    expect(video.headers()["content-range"]).toContain("bytes 0-1023/");
+    expect(video.headers()["content-disposition"]).toBeUndefined();
+    expect(video.headers()["cache-control"]).toContain("immutable");
+    expect(video.headers()["x-content-type-options"]).toBe("nosniff");
+    expect(video.headers()["x-robots-tag"]).toContain("noindex");
 
     expect(missing.status()).toBe(404);
   });

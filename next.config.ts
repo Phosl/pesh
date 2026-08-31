@@ -40,11 +40,23 @@ const nextConfig: NextConfig = {
         },
       ],
     };
+    const videoHeaders = {
+      source: "/media/video/:path*",
+      headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Robots-Tag", value: "noindex, noarchive" },
+        {
+          key: "Cache-Control",
+          value: "public, max-age=31536000, immutable",
+        },
+      ],
+    };
 
-    if (isPublic) return [downloadHeaders];
+    if (isPublic) return [downloadHeaders, videoHeaders];
 
     return [
       downloadHeaders,
+      videoHeaders,
       {
         source: "/:path*",
         headers: [

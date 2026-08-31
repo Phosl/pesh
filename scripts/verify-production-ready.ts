@@ -11,6 +11,7 @@ import {
   cvEntries,
   media,
   mediaKitAssets,
+  mediaKitSourceMedia,
   products,
   works,
 } from "../src/content/mock/index";
@@ -19,13 +20,16 @@ import type {
   CvEntry,
   MediaAsset,
   MediaKitAssetRecord,
+  MediaKitSourceRecord,
   ProductRecord,
   WorkRecord,
 } from "../src/domain/content";
 import {
   canExposeDraftMediaKitAssets,
+  expectedMediaKitExtension,
   isProductPublicationReady,
   isWorkPublicationReady,
+  mediaKitAssetHref,
 } from "../src/domain/publication";
 import { isInquiryDeliveryLive } from "../src/features/inquiry/status";
 
@@ -36,6 +40,8 @@ type MediaKitCoverageAsset = Pick<MediaKitAssetRecord, "kind" | "language">;
 const requiredMediaKitSlots = [
   "brandbook:multi",
   "logo-pack:multi",
+  "video:multi",
+  "instagram-kit:multi",
   "brochure:en",
   "brochure:it",
   "brochure:he",
@@ -98,13 +104,13 @@ const contentBrandAssets: readonly BrandAssetRecord[] = brandAssets;
 const brandAssetById = new Map(
   contentBrandAssets.map((asset) => [asset.id, asset]),
 );
+const contentSourceMedia: readonly MediaKitSourceRecord[] = mediaKitSourceMedia;
+const sourceMediaById = new Map(
+  contentSourceMedia.map((asset) => [asset.id, asset]),
+);
 const contentMediaKitAssets: readonly MediaKitAssetRecord[] = mediaKitAssets;
 
 blockers.push(...getMediaKitCoverageBlockers(contentMediaKitAssets));
-
-function expectedExtension(asset: MediaKitAssetRecord): ".pdf" | ".zip" {
-  return asset.mimeType === "application/pdf" ? ".pdf" : ".zip";
-}
 
 function hasExpectedSignature(
   asset: MediaKitAssetRecord,
@@ -114,13 +120,17 @@ function hasExpectedSignature(
     return Buffer.from(contents.subarray(0, 5)).toString("ascii") === "%PDF-";
   }
 
+  if (asset.mimeType === "video/mp4") {
+    return Buffer.from(contents.subarray(4, 8)).toString("ascii") === "ftyp";
+  }
+
   return contents[0] === 0x50 && contents[1] === 0x4b;
 }
 
 for (const asset of contentMediaKitAssets) {
   const label = `media kit asset ${asset.id}`;
-  const extension = expectedExtension(asset);
-  const isVersioned = /-v\d+(?:-\d{4}-\d{2})?\.(?:pdf|zip)$/u.test(
+  const extension = expectedMediaKitExtension(asset.mimeType);
+  const isVersioned = /-v\d+(?:-\d{4}-\d{2})?\.(?:pdf|zip|mp4)$/u.test(
     asset.fileName,
   );
 
@@ -136,7 +146,7 @@ for (const asset of contentMediaKitAssets) {
   }
   if (
     !asset.fileName.endsWith(extension) ||
-    asset.href !== `/downloads/pesh/${asset.fileName}`
+    asset.href !== mediaKitAssetHref(asset)
   ) {
     blockers.push(`${label} has inconsistent MIME, filename or download path`);
   }
@@ -144,10 +154,56 @@ for (const asset of contentMediaKitAssets) {
     blockers.push(`${label} has no source media`);
   }
 
+  if (asset.mimeType === "video/mp4") {
+    const preview = asset.videoPreview;
+    const posterName = preview ? basename(preview.posterHref) : "";
+    if (
+      !preview ||
+      preview.posterHref !== `/media/video/${posterName}` ||
+      preview.posterMimeType !== "image/jpeg" ||
+      preview.posterByteSize <= 0 ||
+      !/^[a-f0-9]{64}$/u.test(preview.posterSha256) ||
+      preview.width <= 0 ||
+      preview.height <= 0 ||
+      preview.durationSeconds <= 0
+    ) {
+      blockers.push(`${label} has no valid video preview`);
+    } else {
+      try {
+        const [posterInfo, posterContents] = await Promise.all([
+          stat(resolve("public", preview.posterHref.slice(1))),
+          readFile(resolve("public", preview.posterHref.slice(1))),
+        ]);
+        if (!posterInfo.isFile()) blockers.push(`${label} poster path is not a file`);
+        if (posterInfo.size !== preview.posterByteSize) {
+          blockers.push(`${label} poster byte size does not match`);
+        }
+        const posterDigest = createHash("sha256").update(posterContents).digest("hex");
+        if (posterDigest !== preview.posterSha256) {
+          blockers.push(`${label} poster SHA-256 does not match`);
+        }
+        if (
+          posterContents[0] !== 0xff ||
+          posterContents[1] !== 0xd8 ||
+          posterContents[2] !== 0xff
+        ) {
+          blockers.push(`${label} poster signature does not match its MIME type`);
+        }
+      } catch (error) {
+        if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+          blockers.push(`${label} poster is missing`);
+        } else {
+          throw error;
+        }
+      }
+    }
+  }
+
   for (const sourceId of asset.sourceMediaIds) {
     const source = mediaById.get(sourceId);
     const brandSource = brandAssetById.get(sourceId);
-    if (!source && !brandSource) {
+    const privateSource = sourceMediaById.get(sourceId);
+    if (!source && !brandSource && !privateSource) {
       blockers.push(`${label} references missing source media ${sourceId}`);
     } else if (
       !allowDraftMediaKitAssets &&
@@ -161,6 +217,12 @@ for (const asset of contentMediaKitAssets) {
       brandSource.approvalStatus !== "approved"
     ) {
       blockers.push(`${label} brand source ${sourceId} is not approved`);
+    } else if (
+      !allowDraftMediaKitAssets &&
+      privateSource &&
+      privateSource.rightsStatus !== "approved"
+    ) {
+      blockers.push(`${label} private source ${sourceId} has unapproved rights`);
     }
   }
 
@@ -169,7 +231,7 @@ for (const asset of contentMediaKitAssets) {
     continue;
   }
 
-  const filePath = resolve("public/downloads/pesh", asset.fileName);
+  const filePath = resolve("public", asset.href.slice(1));
   try {
     const [fileInfo, contents] = await Promise.all([stat(filePath), readFile(filePath)]);
     if (!fileInfo.isFile()) blockers.push(`${label} download path is not a file`);

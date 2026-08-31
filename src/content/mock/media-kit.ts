@@ -1,10 +1,37 @@
-import type { MediaKitAssetRecord } from "@/domain/content";
+import type { MediaKitAssetRecord, MediaKitSourceRecord } from "@/domain/content";
 
 const draftFile = {
   revision: "1.0",
   updatedAt: "2026-08-21",
   approvalStatus: "draft",
 } as const;
+
+export const mediaKitSourceMedia = [
+  {
+    id: "media-massif-frankfurt-2025-video-process",
+    label: "PESH-provided original — 2026-08-30 — process",
+    credit: "PESH Studio archive — video credit to be confirmed",
+    rightsStatus: "preview-only",
+  },
+  {
+    id: "media-massif-frankfurt-2025-video-painter",
+    label: "PESH-provided original — 2026-08-30 — painter",
+    credit: "PESH Studio archive — video credit to be confirmed",
+    rightsStatus: "preview-only",
+  },
+  {
+    id: "media-massif-frankfurt-2025-video-detail",
+    label: "PESH-provided original — 2026-08-30 — detail",
+    credit: "PESH Studio archive — video credit to be confirmed",
+    rightsStatus: "preview-only",
+  },
+  {
+    id: "media-massif-frankfurt-2025-video-reveal",
+    label: "PESH-provided original — 2026-08-30 — reveal",
+    credit: "PESH Studio archive — video credit to be confirmed",
+    rightsStatus: "preview-only",
+  },
+] as const satisfies readonly MediaKitSourceRecord[];
 
 export const mediaKitAssets = [
   {
@@ -172,5 +199,79 @@ export const mediaKitAssets = [
     sha256: "db8becc0f6b95ff8d6409524bd83642b1546c1daabd2a6d737f6ded2d081c2ff",
     sourceMediaIds: ["brand-source-pesh-cargo-wordmark-902x563"],
     sortOrder: 30,
+  },
+  {
+    ...draftFile,
+    updatedAt: "2026-08-31",
+    id: "campaign-video-pace-e-salute-v1",
+    kind: "video",
+    title: {
+      en: "Pace e salute — campaign reel",
+      it: "Pace e salute — reel della campagna",
+      he: "Pace e salute — סרטון קמפיין",
+    },
+    description: {
+      en: "A silent 15-second vertical film moving from painting process to the completed Frankfurt facade. Draft video credit and social-use consent remain pending.",
+      it: "Un film verticale e silenzioso di 15 secondi, dal processo pittorico alla facciata completata a Francoforte. Crediti video e consenso social sono ancora da confermare.",
+      he: "סרט אנכי ואילם באורך 15 שניות, מתהליך הציור ועד לחזית המושלמת בפרנקפורט. קרדיט הווידאו ואישור השימוש ברשתות עדיין ממתינים לאישור.",
+    },
+    language: "multi",
+    fileName: "pesh-pace-e-salute-reel-v1-2026-08.mp4",
+    href: "/media/video/pesh-pace-e-salute-reel-v1-2026-08.mp4",
+    mimeType: "video/mp4",
+    byteSize: 11_433_719,
+    sha256: "8bbf631089fb8e21fd8e2c3a1f805156283ce8757df6c74c1ce471d8ed4ba5fd",
+    sourceMediaIds: [
+      "media-massif-frankfurt-2025-video-process",
+      "media-massif-frankfurt-2025-video-painter",
+      "media-massif-frankfurt-2025-video-detail",
+      "media-massif-frankfurt-2025-video-reveal",
+    ],
+    videoPreview: {
+      posterHref: "/media/video/pesh-pace-e-salute-reel-poster-v1-2026-08.jpg",
+      posterByteSize: 367_187,
+      posterSha256: "b8ca43cc86be876751a83bc3ba374b5d4426c88a214bcc010cf76c6d7223a859",
+      posterMimeType: "image/jpeg",
+      width: 1080,
+      height: 1920,
+      durationSeconds: 15,
+    },
+    sortOrder: 40,
+  },
+  {
+    ...draftFile,
+    updatedAt: "2026-08-31",
+    id: "campaign-instagram-kit-web-v1",
+    kind: "instagram-kit",
+    title: {
+      en: "Instagram Kit — September 2026",
+      it: "Kit Instagram — settembre 2026",
+      he: "ערכת אינסטגרם — ספטמבר 2026",
+    },
+    description: {
+      en: "A compact review package with 12 feed concepts, 19 story sets, the supplied Pace e salute Reel 01, EN/HE copy, editable SVGs and contact sheets. Source media, the Instagram-sourced Reel 02 and publishing rights are not included.",
+      it: "Un pacchetto di revisione compatto con 12 concept feed, 19 set di stories, il Reel 01 Pace e salute fornito, copy EN/HE, SVG modificabili e contact sheet. I media sorgente, il Reel 02 ricavato da Instagram e i diritti di pubblicazione non sono inclusi.",
+      he: "חבילת סקירה קומפקטית עם 12 רעיונות לפיד, 19 סדרות סטוריז, Reel 01 שסופק עבור Pace e salute, טקסטים באנגלית ובעברית, קובצי SVG ניתנים לעריכה ודפי קשר. חומרי המקור, Reel 02 שמקורו באינסטגרם וזכויות הפרסום אינם כלולים.",
+    },
+    language: "multi",
+    fileName: "pesh-instagram-kit-web-v1-2026-09.zip",
+    href: "/downloads/pesh/pesh-instagram-kit-web-v1-2026-09.zip",
+    mimeType: "application/zip",
+    byteSize: 828_108,
+    sha256: "954b58f5362c6fd4f409f86b1063fbed00f452c453f227dfaf9259af6e83ffd7",
+    sourceMediaIds: [
+      "media-massif-frankfurt-2025-context",
+      "media-bueina-nujidat-2024-context",
+      "media-imagine-frankfurt-context",
+      "media-sirkin-21-context",
+      "media-yad-haruzim-context",
+      "media-fresh-paint-2018-context",
+      "media-ceramic-wall-01",
+      "media-ceramic-wall-02",
+      "media-ceramic-wall-03",
+      "media-ceramic-wall-process",
+      "media-studio-mdf-2018",
+    ],
+    sortOrder: 50,
   },
 ] as const satisfies readonly MediaKitAssetRecord[];

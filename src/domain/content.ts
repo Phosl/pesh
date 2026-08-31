@@ -12,7 +12,34 @@ export type RightsStatus = "approved" | "preview-only" | "unknown";
 
 export type AssetApprovalStatus = "draft" | "approved";
 
-export type MediaKitAssetKind = "brandbook" | "brochure" | "logo-pack";
+export type MediaKitAssetKind =
+  | "brandbook"
+  | "brochure"
+  | "logo-pack"
+  | "video"
+  | "instagram-kit";
+
+export type MediaKitAssetMimeType =
+  | "application/pdf"
+  | "application/zip"
+  | "video/mp4";
+
+export interface MediaKitVideoPreview {
+  readonly posterHref: string;
+  readonly posterByteSize: number;
+  readonly posterSha256: string;
+  readonly posterMimeType: "image/jpeg";
+  readonly width: number;
+  readonly height: number;
+  readonly durationSeconds: number;
+}
+
+export interface MediaKitSourceRecord {
+  readonly id: string;
+  readonly label: string;
+  readonly credit: string;
+  readonly rightsStatus: RightsStatus;
+}
 
 export interface BrandAssetRecord {
   readonly id: string;
@@ -31,13 +58,14 @@ export interface MediaKitAssetRecord {
   readonly language: Locale | "multi";
   readonly fileName: string;
   readonly href: string;
-  readonly mimeType: "application/pdf" | "application/zip";
+  readonly mimeType: MediaKitAssetMimeType;
   readonly byteSize: number;
   readonly sha256: string;
   readonly revision: string;
   readonly updatedAt: string;
   readonly approvalStatus: AssetApprovalStatus;
-  /** IDs resolved from the MediaAsset and BrandAssetRecord fixture registries. */
+  readonly videoPreview?: MediaKitVideoPreview;
+  /** IDs resolved from the public media, brand or private source fixture registries. */
   readonly sourceMediaIds: readonly (
     | MediaAsset["id"]
     | BrandAssetRecord["id"]

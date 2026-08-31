@@ -6,6 +6,84 @@
   color: var(--text-muted);
 }
 
+.toolkitIndex {
+  display: grid;
+  margin-block-end: clamp(4rem, 8vw, 8rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.toolkitIndex a {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.35rem 0.75rem;
+  min-height: 10rem;
+  padding-block: 1.25rem;
+  border-block-end: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.toolkitIndex span,
+.toolkitIndex small {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.toolkitIndex strong,
+.toolkitIndex small {
+  grid-column: 2;
+}
+
+.toolkitIndex strong {
+  align-self: end;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.toolkitIndex a:hover strong,
+.toolkitIndex a:focus-visible strong {
+  color: var(--accent);
+}
+
+.videoSection {
+  display: grid;
+  gap: clamp(2rem, 6vw, 6rem);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+  padding-block: clamp(2rem, 6vw, 6rem);
+  border-block: 1px solid var(--line);
+}
+
+.videoFrame {
+  display: grid;
+  min-height: 20rem;
+  margin: 0;
+  place-items: center;
+  background: #000;
+}
+
+.videoFrame video {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+
+.videoCopy {
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+}
+
+.videoCopy > :global(.button) {
+  justify-self: start;
+}
+
 .section {
   padding-block-end: clamp(5rem, 10vw, 10rem);
 }
@@ -16,6 +94,10 @@
   padding: 0;
   border-block-start: 1px solid var(--line);
   list-style: none;
+}
+
+.grid > li {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 .card {
@@ -111,15 +193,33 @@
 }
 
 @media (min-width: 60rem) {
+  .toolkitIndex {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .toolkitIndex a {
+    padding-inline: 1.25rem;
+    border-inline-end: 1px solid var(--line);
+  }
+
+  .toolkitIndex a:last-child {
+    border-inline-end: 0;
+  }
+
+  .videoSection {
+    grid-template-columns: minmax(18rem, 0.8fr) minmax(24rem, 1fr);
+    align-items: center;
+  }
+
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .grid > li {
     border-inline-end: 1px solid var(--line);
   }
 
-  .grid > li:nth-child(3n) {
+  .grid > li:nth-child(2n) {
     border-inline-end: 0;
   }
 

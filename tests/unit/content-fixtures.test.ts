@@ -5,11 +5,13 @@ import {
   cvEntries,
   media,
   mediaKitAssets,
+  mediaKitSourceMedia,
   products,
   sources,
   works,
 } from "@/content/mock";
 import type { LocalizedText } from "@/domain/content";
+import { expectedMediaKitExtension, mediaKitAssetHref } from "@/domain/publication";
 import { contentLocales } from "@/i18n";
 
 function expectCompleteTranslation(value: LocalizedText): void {
@@ -112,9 +114,10 @@ describe("mock content integrity", () => {
     const sourceIds = new Set([
       ...Object.values(media).map((asset) => asset.id),
       ...brandAssets.map((asset) => asset.id),
+      ...mediaKitSourceMedia.map((asset) => asset.id),
     ]);
 
-    expect(mediaKitAssets).toHaveLength(5);
+    expect(mediaKitAssets).toHaveLength(7);
     expectUnique(mediaKitAssets.map((asset) => asset.id));
     expectUnique(mediaKitAssets.map((asset) => asset.fileName));
     expectUnique(mediaKitAssets.map((asset) => asset.href));
@@ -122,8 +125,8 @@ describe("mock content integrity", () => {
     for (const asset of mediaKitAssets) {
       expect(asset.approvalStatus).toBe("draft");
       expect(asset.revision).toMatch(/^\d+\.\d+$/u);
-      expect(asset.fileName).toMatch(/-v\d+-\d{4}-\d{2}\.(?:pdf|zip)$/u);
-      expect(asset.href).toBe(`/downloads/pesh/${asset.fileName}`);
+      expect(asset.fileName).toMatch(/-v\d+-\d{4}-\d{2}\.(?:pdf|zip|mp4)$/u);
+      expect(asset.href).toBe(mediaKitAssetHref(asset));
       expect(asset.byteSize).toBeGreaterThan(0);
       expect(asset.sha256).toMatch(/^[a-f0-9]{64}$/u);
       expect(asset.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
@@ -134,9 +137,24 @@ describe("mock content integrity", () => {
         asset.sourceMediaIds.every((sourceId) => sourceIds.has(sourceId)),
       ).toBe(true);
 
-      const extension = asset.mimeType === "application/pdf" ? ".pdf" : ".zip";
+      const extension = expectedMediaKitExtension(asset.mimeType);
       expect(asset.fileName.endsWith(extension)).toBe(true);
+
+      if (asset.mimeType === "video/mp4") {
+        expect(asset.videoPreview).toMatchObject({
+          posterByteSize: 367_187,
+          posterMimeType: "image/jpeg",
+          width: 1080,
+          height: 1920,
+          durationSeconds: 15,
+        });
+      }
     }
+
+    expect(mediaKitSourceMedia).toHaveLength(4);
+    expectUnique(mediaKitSourceMedia.map((asset) => asset.id));
+    expect(mediaKitSourceMedia.every((asset) => asset.rightsStatus === "preview-only"))
+      .toBe(true);
   });
 
   it("records the historical wordmark separately from downloadable files", () => {
